@@ -1,1 +1,4627 @@
 
+```html
+<!DOCTYPE html>
+<html lang="en" data-theme="cyan">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="description" content="Souvik Sarkar — Dooars Cyber-Botanical | Future Identity System. Student at PM SHRI JNV Barobisha, technology enthusiast, and aspiring digital creator from Birpara, Alipurduar, North Bengal." />
+  <meta name="theme-color" content="#05080E" />
+  <title>SOUVIK SARKAR | Dooars Cyber-Botanical Identity OS</title>
+
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & ATMOSPHERE MODES
+       "DOOARS CYBER-BOTANICAL | FUTURE IDENTITY SYSTEM v2.4"
+       ========================================================================== */
+    :root {
+      /* Core Deep Obsidian Palette */
+      --bg-obsidian: #05080E;
+      --bg-slate: #0B111C;
+      --bg-surface: #0F1826;
+      --bg-glass: rgba(11, 17, 28, 0.74);
+      --bg-glass-heavy: rgba(7, 11, 19, 0.9);
+
+      /* Typography Hierarchy */
+      --text-primary: #F0F8FF;
+      --text-secondary: #A6B8CA;
+      --text-dim: #697D93;
+
+      /* Structural Borders */
+      --border-subtle: rgba(240, 248, 255, 0.08);
+      --border-medium: rgba(240, 248, 255, 0.16);
+
+      /* Default Atmosphere: Cyan HUD */
+      --accent: #3EE0FF;
+      --accent-rgb: 62, 224, 255;
+      --accent-secondary: #52E8AE;
+      --accent-glow: rgba(62, 224, 255, 0.25);
+      --accent-soft: rgba(62, 224, 255, 0.11);
+      --accent-border: rgba(62, 224, 255, 0.38);
+
+      /* Typography Families */
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Layout & Radii */
+      --nav-height: 68px;
+      --dock-height: 66px;
+      --container-max: 1300px;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+
+      /* Easing */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --t-fast: 180ms var(--ease-out);
+      --t-med: 320ms var(--ease-out);
+      --t-slow: 600ms var(--ease-out);
+    }
+
+    /* Theme 2: Dooars Emerald */
+    [data-theme="emerald"] {
+      --accent: #52E8AE;
+      --accent-rgb: 82, 232, 174;
+      --accent-secondary: #3EE0FF;
+      --accent-glow: rgba(82, 232, 174, 0.25);
+      --accent-soft: rgba(82, 232, 174, 0.11);
+      --accent-border: rgba(82, 232, 174, 0.38);
+    }
+
+    /* Theme 3: Twilight Violet */
+    [data-theme="violet"] {
+      --accent: #A98BFF;
+      --accent-rgb: 169, 139, 255;
+      --accent-secondary: #52E8AE;
+      --accent-glow: rgba(169, 139, 255, 0.26);
+      --accent-soft: rgba(169, 139, 255, 0.12);
+      --accent-border: rgba(169, 139, 255, 0.4);
+    }
+
+    /* ==========================================================================
+       2. RESET, ACCESSIBILITY & MOBILE-FIRST FOUNDATION
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      max-width: 100vw;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      max-width: 100vw;
+      min-height: 100vh;
+      position: relative;
+      padding-bottom: calc(var(--dock-height) + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 1024px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    ::selection {
+      background: rgba(var(--accent-rgb), 0.3);
+      color: var(--text-primary);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 14px;
+      z-index: 9999;
+      background: var(--accent);
+      color: var(--bg-obsidian);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: top var(--t-fast);
+    }
+
+    .skip-link:focus {
+      top: 14px;
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-obsidian);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1B2738;
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(var(--accent-rgb), 0.55);
+    }
+
+    /* Horizontal Snap Pill Utility for Mobile */
+    .h-scroll-pills {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 8px;
+      padding-bottom: 4px;
+    }
+    .h-scroll-pills::-webkit-scrollbar {
+      display: none;
+    }
+    .h-scroll-pills > * {
+      flex-shrink: 0;
+    }
+    @media (min-width: 900px) {
+      .h-scroll-pills {
+        flex-wrap: wrap;
+        overflow-x: visible;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ==========================================================================
+       3. ATMOSPHERIC LAYERS, SCANLINES & TOP TELEMETRY PROGRESS
+       ========================================================================== */
+    .scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+      box-shadow: 0 0 12px var(--accent);
+      z-index: 1200;
+      pointer-events: none;
+      transition: width 80ms linear;
+    }
+
+    .ambient-canvas-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #particle-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      opacity: 0.72;
+    }
+
+    .telemetry-grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(240, 248, 255, 0.024) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(240, 248, 255, 0.024) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: radial-gradient(ellipse at 50% 25%, black 35%, transparent 88%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 25%, black 35%, transparent 88%);
+    }
+
+    .scanline-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0, 0, 0, 0.14) 4px
+      );
+      opacity: 0.35;
+    }
+
+    .cinematic-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(var(--accent-rgb), 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(82, 232, 174, 0.06) 0%, transparent 48%);
+      transition: background var(--t-slow);
+    }
+
+    /* Desktop Custom Cursor Reticle */
+    .cursor-reticle {
+      display: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .cursor-reticle {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 26px;
+        height: 26px;
+        border: 1px solid rgba(var(--accent-rgb), 0.45);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9998;
+        transform: translate(-50%, -50%);
+        transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+        mix-blend-mode: screen;
+      }
+      .cursor-reticle.is-hovering {
+        width: 42px;
+        height: 42px;
+        border-color: var(--accent);
+        background-color: rgba(var(--accent-rgb), 0.08);
+      }
+    }
+
+    /* ==========================================================================
+       4. CONTAINERS, TYPOGRAPHY & DECORATIVE HUD PANELS
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 clamp(1rem, 4vw, 2.25rem);
+      position: relative;
+      z-index: 2;
+    }
+
+    section {
+      padding: clamp(3.75rem, 8vw, 7rem) 0;
+      position: relative;
+      z-index: 2;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      margin-bottom: clamp(1.75rem, 4vw, 3rem);
+      max-width: 780px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.65rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 16px;
+      height: 1.5px;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 4.2vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 0.85rem;
+    }
+
+    .section-subtitle {
+      font-size: clamp(0.94rem, 1.5vw, 1.08rem);
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .mono { font-family: var(--font-mono); }
+
+    /* Decorative Cyber-Botanical HUD Panel */
+    .hud-panel {
+      background: var(--bg-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      position: relative;
+      transition: border-color var(--t-med), box-shadow var(--t-med), transform var(--t-med);
+    }
+
+    /* Top-left & Bottom-right micro corner brackets */
+    .hud-panel::before,
+    .hud-panel::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      transition: border-color var(--t-fast), opacity var(--t-fast);
+    }
+
+    .hud-panel::before {
+      top: -1px;
+      left: -1px;
+      border-top: 1.5px solid var(--accent);
+      border-left: 1.5px solid var(--accent);
+      border-top-left-radius: var(--radius-md);
+      opacity: 0.8;
+    }
+
+    .hud-panel::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 1.5px solid var(--accent-secondary);
+      border-right: 1.5px solid var(--accent-secondary);
+      border-bottom-right-radius: var(--radius-md);
+      opacity: 0.55;
+    }
+
+    .hud-panel:hover {
+      border-color: var(--accent-border);
+      box-shadow: 0 14px 38px -12px rgba(0, 0, 0, 0.75), 0 0 26px -8px var(--accent-glow);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 20px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all var(--t-fast);
+      user-select: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg-obsidian);
+      box-shadow: 0 0 22px -4px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 26px -2px var(--accent-glow);
+    }
+
+    .btn-secondary {
+      background: rgba(15, 24, 38, 0.82);
+      color: var(--text-primary);
+      border-color: var(--accent-border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .btn-ghost {
+      background: rgba(240, 248, 255, 0.03);
+      color: var(--text-secondary);
+      border-color: var(--border-medium);
+      min-height: 40px;
+      padding: 0 14px;
+      font-size: 0.72rem;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text-primary);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       5. NAVIGATION HEADER, MOBILE DRAWER & BOTTOM THUMB DOCK
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      z-index: 1000;
+      background: rgba(5, 8, 14, 0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background var(--t-med), border-color var(--t-med), box-shadow var(--t-med);
+    }
+
+    .site-header.scrolled {
+      background: rgba(5, 8, 14, 0.94);
+      border-bottom-color: var(--accent-border);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 0 clamp(0.85rem, 3vw, 2rem);
+      gap: 0.75rem;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      min-height: 44px;
+      flex-shrink: 0;
+    }
+
+    .brand-emblem {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      box-shadow: 0 0 16px -4px var(--accent-glow);
+    }
+
+    .brand-emblem svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--accent);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.12;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      color: var(--accent);
+      letter-spacing: 0.13em;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 2px;
+    }
+
+    @media (min-width: 1140px) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0 11px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      transition: color var(--t-fast), background var(--t-fast);
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+      background: rgba(240, 248, 255, 0.04);
+    }
+
+    .nav-link.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      bottom: 3px;
+      left: 11px;
+      right: 11px;
+      height: 2px;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-slate);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 0 9px;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      cursor: pointer;
+      transition: all var(--t-fast);
+    }
+
+    .theme-btn .swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .theme-btn[data-set-theme="cyan"] .swatch { background: #3EE0FF; box-shadow: 0 0 6px #3EE0FF; }
+    .theme-btn[data-set-theme="emerald"] .swatch { background: #52E8AE; box-shadow: 0 0 6px #52E8AE; }
+    .theme-btn[data-set-theme="violet"] .swatch { background: #A98BFF; box-shadow: 0 0 6px #A98BFF; }
+
+    .theme-btn.active {
+      background: rgba(240, 248, 255, 0.1);
+      color: var(--text-primary);
+      box-shadow: inset 0 0 0 1px var(--accent-border);
+    }
+
+    .theme-btn-label {
+      display: none;
+    }
+
+    @media (min-width: 680px) {
+      .theme-btn-label {
+        display: inline;
+      }
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      background: var(--bg-slate);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: border-color var(--t-fast);
+    }
+
+    .mobile-menu-btn:hover {
+      border-color: var(--accent);
+    }
+
+    @media (min-width: 1140px) {
+      .mobile-menu-btn {
+        display: none;
+      }
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 4, 8, 0.8);
+      backdrop-filter: blur(6px);
+      z-index: 1100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--t-med);
+    }
+
+    .mobile-drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(330px, 85vw);
+      background: var(--bg-slate);
+      border-left: 1px solid var(--accent-border);
+      z-index: 1101;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateX(100%);
+      transition: transform var(--t-med);
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 16px 0;
+    }
+
+    .drawer-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: all var(--t-fast);
+    }
+
+    .drawer-link.active,
+    .drawer-link:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    /* Mobile Thumb-Friendly Floating Bottom Dock */
+    .mobile-bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--dock-height) + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: rgba(7, 11, 19, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--accent-border);
+      z-index: 990;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    @media (min-width: 1024px) {
+      .mobile-bottom-dock {
+        display: none;
+      }
+    }
+
+    .dock-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      height: 100%;
+      text-decoration: none;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color var(--t-fast);
+      position: relative;
+    }
+
+    .dock-item svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      transition: transform var(--t-fast);
+    }
+
+    .dock-item.active {
+      color: var(--accent);
+    }
+
+    .dock-item.active svg {
+      transform: translateY(-2px);
+      filter: drop-shadow(0 0 6px var(--accent));
+    }
+
+    .dock-item.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 26px;
+      height: 2px;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    /* ==========================================================================
+       6. HERO SECTION & BIOMETRIC ORBITAL CORE
+       ========================================================================== */
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: calc(var(--nav-height) + 1.75rem);
+      padding-bottom: 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-landscape-backdrop {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 44%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.35;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1.28fr 0.92fr;
+        gap: 2.75rem;
+      }
+    }
+
+    .identity-status-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: var(--bg-glass);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: clamp(0.62rem, 2.2vw, 0.72rem);
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+      max-width: 100%;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      flex-shrink: 0;
+      animation: pulseGlow 2.4s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    /* Fixed Mobile Letter-Spacing & Fluid Scale */
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(1.95rem, 7.5vw, 4.25rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: clamp(0.04em, 1.2vw, 0.14em);
+      color: var(--text-primary);
+      margin-bottom: 0.85rem;
+      text-shadow: 0 0 40px rgba(var(--accent-rgb), 0.22);
+      word-break: break-word;
+    }
+
+    .hero-subheadline {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 3.2vw, 1.68rem);
+      font-weight: 500;
+      color: var(--accent);
+      line-height: 1.32;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-intro {
+      font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+      color: var(--text-secondary);
+      max-width: 630px;
+      line-height: 1.7;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 1.75rem;
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hero-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      background: rgba(240, 248, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Right Hero: Biometric Core & Live Telemetry */
+    .telemetry-card {
+      padding: clamp(1.25rem, 3vw, 1.75rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .telemetry-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+    }
+
+    .biometric-orbital-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(5, 8, 14, 0.6);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1.1rem;
+    }
+
+    .orbital-svg {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+    }
+
+    .orbit-ring-slow {
+      transform-origin: 50px 50px;
+      animation: spinOrbit 18s linear infinite;
+    }
+
+    .orbit-ring-rev {
+      transform-origin: 50px 50px;
+      animation: spinOrbitRev 12s linear infinite;
+    }
+
+    @keyframes spinOrbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinOrbitRev {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    .telemetry-time {
+      font-family: var(--font-mono);
+      font-size: clamp(1.35rem, 3.8vw, 1.95rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.03em;
+      line-height: 1.15;
+    }
+
+    .telemetry-date {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      margin-top: 3px;
+    }
+
+    .telemetry-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .telemetry-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding-bottom: 7px;
+      border-bottom: 1px dashed rgba(240, 248, 255, 0.08);
+    }
+
+    .telemetry-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .telemetry-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+    }
+
+    .telemetry-value {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-primary);
+      text-align: right;
+    }
+
+    /* ==========================================================================
+       7. MY ORIGIN — GEOGRAPHICAL HIERARCHY
+       ========================================================================== */
+    .origin-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 960px) {
+      .origin-layout {
+        grid-template-columns: 300px 1fr;
+        gap: 2.25rem;
+        align-items: start;
+      }
+    }
+
+    .hierarchy-chain {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hierarchy-node {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      background: rgba(5, 8, 14, 0.7);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--t-fast);
+    }
+
+    .hierarchy-node:hover,
+    .hierarchy-node.active {
+      color: var(--bg-obsidian);
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 700;
+      box-shadow: 0 0 18px -4px var(--accent-glow);
+    }
+
+    .hierarchy-arrow {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .origin-detail-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .origin-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .origin-cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .origin-mini-card {
+      padding: 0.95rem 1rem;
+      text-align: left;
+      cursor: pointer;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      transition: all var(--t-fast);
+      min-height: 44px;
+    }
+
+    .origin-mini-card:hover,
+    .origin-mini-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .origin-mini-level {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--accent);
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .origin-mini-name {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .origin-inspector {
+      padding: clamp(1.25rem, 3vw, 2rem);
+      animation: fadeSlideIn 0.32s var(--ease-out);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .origin-inspector-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .origin-inspector-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 3vw, 1.65rem);
+      font-weight: 700;
+    }
+
+    .origin-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+    }
+
+    .origin-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+
+    .origin-meta-box {
+      background: rgba(5, 8, 14, 0.58);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem;
+    }
+
+    .origin-meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    /* ==========================================================================
+       8. ACADEMIC COMMAND CENTER & NCERT CURRICULUM STUDIO
+       ========================================================================== */
+    .academic-banner {
+      padding: clamp(1.15rem, 3vw, 1.5rem);
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .academic-inst-title {
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 2.2vw, 1.32rem);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .academic-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* NCERT Class IX / Class X Switcher */
+    .class-toggle-group {
+      display: inline-flex;
+      background: rgba(5, 8, 14, 0.75);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+    }
+
+    .class-toggle-btn {
+      min-height: 36px;
+      padding: 0 13px;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--t-fast);
+    }
+
+    .class-toggle-btn.active {
+      background: var(--accent);
+      color: var(--bg-obsidian);
+    }
+
+    .academic-tabs {
+      margin-bottom: 1.5rem;
+    }
+
+    .acad-tab-btn {
+      min-height: 42px;
+      padding: 0 15px;
+      background: var(--bg-slate);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all var(--t-fast);
+    }
+
+    .acad-tab-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-border);
+    }
+
+    .acad-tab-btn.active {
+      background: var(--accent);
+      color: var(--bg-obsidian);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .acad-module-panel {
+      display: none;
+      animation: fadeSlideIn 0.32s var(--ease-out);
+    }
+
+    .acad-module-panel.active {
+      display: block;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-bottom: 1px dashed rgba(var(--accent-rgb), 0.35);
+      padding: 2px 4px;
+      border-radius: 3px;
+      transition: background var(--t-fast), border-color var(--t-fast);
+    }
+
+    [contenteditable="true"]:hover,
+    [contenteditable="true"]:focus {
+      background: rgba(var(--accent-rgb), 0.08);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Module A: Academic Profile Grid */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .profile-card {
+      padding: 1.35rem;
+    }
+
+    .profile-card h3 {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.65rem;
+    }
+
+    /* Module B: NCERT Subjects & Chapter Studio */
+    .subjects-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 960px) {
+      .subjects-layout {
+        grid-template-columns: 270px 1fr;
+        align-items: start;
+      }
+    }
+
+    .subject-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 46px;
+      padding: 10px 14px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: all var(--t-fast);
+    }
+
+    @media (min-width: 960px) {
+      .subject-list-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+
+    .subject-btn:hover,
+    .subject-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .subject-detail-card {
+      padding: clamp(1.15rem, 3vw, 1.85rem);
+    }
+
+    /* NCERT Chapter Explorer Strip */
+    .ncert-chapter-explorer {
+      margin-top: 1.25rem;
+      padding: 1.15rem;
+      background: rgba(5, 8, 14, 0.65);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+    }
+
+    .ncert-explorer-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 0.85rem;
+    }
+
+    .ncert-search-input {
+      background: var(--bg-slate);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 8px 12px;
+      min-height: 38px;
+      width: 100%;
+      max-width: 260px;
+    }
+
+    .ncert-search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .ncert-chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+      max-height: 230px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .chapter-pill-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding: 9px 11px;
+      background: rgba(15, 24, 38, 0.75);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      text-align: left;
+      cursor: pointer;
+      transition: all var(--t-fast);
+    }
+
+    .chapter-pill-btn:hover {
+      border-color: var(--accent-border);
+      color: var(--text-primary);
+    }
+
+    .chapter-pill-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .chapter-pill-top {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--accent);
+    }
+
+    .chapter-pill-name {
+      font-size: 0.82rem;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    /* Active Chapter Study Card */
+    .active-chapter-workspace {
+      margin-top: 1.15rem;
+      padding: 1.15rem;
+      background: rgba(11, 17, 28, 0.85);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sm);
+    }
+
+    .chapter-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .status-pills {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .status-pill-btn {
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      border-radius: 3px;
+      border: 1px solid var(--border-medium);
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .status-pill-btn.active[data-status="Mastered"] {
+      background: rgba(82, 232, 174, 0.2);
+      border-color: #52E8AE;
+      color: #52E8AE;
+    }
+
+    .status-pill-btn.active[data-status="Revising"] {
+      background: rgba(62, 224, 255, 0.2);
+      border-color: #3EE0FF;
+      color: #3EE0FF;
+    }
+
+    .status-pill-btn.active[data-status="Pending"] {
+      background: rgba(169, 139, 255, 0.2);
+      border-color: #A98BFF;
+      color: #A98BFF;
+    }
+
+    .subject-fields-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+
+    .subject-field-box {
+      background: rgba(5, 8, 14, 0.58);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem;
+    }
+
+    .subject-field-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .subject-editable-area {
+      width: 100%;
+      min-height: 66px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      resize: vertical;
+      padding: 6px;
+      border-radius: 4px;
+      transition: border-color var(--t-fast), background var(--t-fast);
+    }
+
+    .subject-editable-area:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.05);
+      color: var(--text-primary);
+    }
+
+    /* Module C: Progress & Focus Pomodoro Timer */
+    .progress-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 920px) {
+      .progress-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+    }
+
+    .progress-card {
+      padding: 1.35rem;
+    }
+
+    .progress-item {
+      margin-bottom: 1.05rem;
+    }
+
+    .progress-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-size: 0.84rem;
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 7px;
+      background: rgba(240, 248, 255, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+      border-radius: 99px;
+      transition: width 0.4s var(--ease-out);
+    }
+
+    .progress-range {
+      width: 100%;
+      margin-top: 5px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Focus Study Timer Widget */
+    .pomodoro-box {
+      background: rgba(5, 8, 14, 0.68);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      padding: 1.15rem;
+      text-align: center;
+    }
+
+    .pomodoro-clock {
+      font-family: var(--font-mono);
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.06em;
+      margin: 0.35rem 0 0.85rem;
+    }
+
+    .milestone-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .milestone-item {
+      padding: 9px 11px;
+      background: rgba(5, 8, 14, 0.58);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .milestone-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+
+    /* Module D: NCERT Academic Notes Vault Accordions */
+    .resources-accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .resource-item {
+      overflow: hidden;
+    }
+
+    .resource-trigger {
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 18px;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .resource-trigger:hover {
+      background: rgba(240, 248, 255, 0.03);
+    }
+
+    .resource-chevron {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      transition: transform var(--t-fast);
+    }
+
+    .resource-item.open .resource-chevron {
+      transform: rotate(180deg);
+    }
+
+    .resource-body {
+      display: none;
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .resource-item.open .resource-body {
+      display: block;
+      padding-top: 14px;
+    }
+
+    .ncert-vault-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .vault-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 4px 9px;
+      border-radius: 4px;
+      background: rgba(var(--accent-rgb), 0.08);
+      border: 1px solid rgba(var(--accent-rgb), 0.25);
+      color: var(--text-primary);
+    }
+
+    /* Timeline */
+    .journey-timeline {
+      position: relative;
+      padding-left: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .journey-timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), rgba(var(--accent-rgb), 0.15));
+    }
+
+    .timeline-node {
+      position: relative;
+      padding: 1.25rem 1.4rem;
+    }
+
+    .timeline-node::after {
+      content: "";
+      position: absolute;
+      left: -25px;
+      top: 20px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--bg-obsidian);
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .timeline-phase {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .timeline-title {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    /* ==========================================================================
+       9. MY REGION — DOOARS & NORTH BENGAL
+       ========================================================================== */
+    .region-hero-visual {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--accent-border);
+      margin-bottom: 2rem;
+      background: linear-gradient(135deg, #08121B 0%, #0D232A 50%, #0A1320 100%);
+      min-height: 250px;
+      display: flex;
+      align-items: flex-end;
+      padding: clamp(1.15rem, 3.5vw, 2.25rem);
+    }
+
+    .dooars-svg-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .region-hero-caption {
+      position: relative;
+      z-index: 2;
+      max-width: 650px;
+      background: rgba(5, 8, 14, 0.8);
+      backdrop-filter: blur(12px);
+      padding: 1.1rem 1.35rem;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .region-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 960px) {
+      .region-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+    }
+
+    .region-cards-stack {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.95rem;
+    }
+
+    .region-place-card {
+      padding: 1.2rem;
+      cursor: pointer;
+    }
+
+    .region-place-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .region-place-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+    }
+
+    .dooars-map-panel {
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .schematic-map-box {
+      background: rgba(5, 8, 14, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+    }
+
+    .schematic-map-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Cross-Browser Safe SVG Circle Hover Fix */
+    .map-node-group {
+      cursor: pointer;
+    }
+    .map-node-group circle {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform var(--t-fast);
+    }
+    .map-node-group:hover circle {
+      transform: scale(1.32);
+    }
+
+    /* ==========================================================================
+       10. MY INTERESTS — DIGITAL EXPLORATION HUB
+       ========================================================================== */
+    .interest-filters {
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-btn {
+      min-height: 40px;
+      padding: 0 14px;
+      background: var(--bg-slate);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all var(--t-fast);
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-border);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: var(--bg-obsidian);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .interest-card {
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+
+    .interest-card.hidden {
+      display: none;
+    }
+
+    .interest-icon-wrap {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .interest-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+
+    .interest-summary {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .interest-expand-panel {
+      display: none;
+      padding-top: 0.75rem;
+      margin-top: 0.5rem;
+      border-top: 1px dashed var(--border-medium);
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      line-height: 1.6;
+      animation: fadeSlideIn 0.25s var(--ease-out);
+    }
+
+    .interest-card.expanded .interest-expand-panel {
+      display: block;
+    }
+
+    .interest-expand-btn {
+      align-self: flex-start;
+      min-height: 40px;
+      padding: 0 13px;
+      background: transparent;
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sm);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all var(--t-fast);
+    }
+
+    .interest-expand-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    /* ==========================================================================
+       11. FUTURISTIC COMMAND CENTER (INTERACTIVE TERMINAL)
+       ========================================================================== */
+    .terminal-window {
+      background: rgba(4, 7, 13, 0.94);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), 0 0 32px -10px var(--accent-glow);
+    }
+
+    .terminal-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 16px;
+      background: var(--bg-slate);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .terminal-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .t-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .t-dot.red { background: #FF5F56; }
+    .t-dot.yellow { background: #FFBD2E; }
+    .t-dot.green { background: #27C93F; }
+
+    .terminal-title {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.06em;
+    }
+
+    .quick-commands-bar {
+      padding: 10px 14px;
+      background: rgba(11, 17, 28, 0.7);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .q-cmd-btn {
+      min-height: 34px;
+      padding: 0 10px;
+      background: rgba(240, 248, 255, 0.04);
+      border: 1px solid var(--border-medium);
+      border-radius: 4px;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: all var(--t-fast);
+    }
+
+    .q-cmd-btn:hover {
+      background: var(--accent);
+      color: var(--bg-obsidian);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .terminal-output {
+      height: 330px;
+      overflow-y: auto;
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.62;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .term-entry { animation: fadeSlideIn 0.2s var(--ease-out); }
+    .term-cmd-line { color: var(--text-primary); font-weight: 500; }
+    .term-prompt-symbol { color: var(--accent); margin-right: 7px; }
+
+    .term-response {
+      margin-top: 4px;
+      padding-left: 12px;
+      border-left: 2px solid rgba(var(--accent-rgb), 0.38);
+      white-space: pre-wrap;
+      color: var(--text-secondary);
+    }
+
+    .term-response strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .terminal-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--bg-slate);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .terminal-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      min-height: 40px;
+    }
+
+    .terminal-input:focus { outline: none; }
+
+    /* ==========================================================================
+       12. DIGITAL CONTACT PORTAL & FOOTER
+       ========================================================================== */
+    .contact-portal-card {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: clamp(1.65rem, 4.5vw, 3rem);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .email-display-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 1rem 1.35rem;
+      background: rgba(5, 8, 14, 0.75);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .email-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .email-link {
+      font-family: var(--font-mono);
+      font-size: clamp(0.88rem, 2.8vw, 1.18rem);
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .email-link:hover { text-decoration: underline; }
+
+    .site-footer {
+      padding: 2rem 0;
+      position: relative;
+      z-index: 2;
+      background: rgba(4, 6, 11, 0.88);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+    }
+
+    /* Toast Notification (Positioned safely above mobile dock) */
+    .hud-toast {
+      position: fixed;
+      bottom: calc(var(--dock-height) + 14px);
+      right: 16px;
+      left: 16px;
+      max-width: 380px;
+      margin-left: auto;
+      z-index: 2000;
+      background: var(--bg-slate);
+      border: 1px solid var(--accent);
+      color: var(--text-primary);
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7), 0 0 20px -4px var(--accent-glow);
+      transform: translateY(150%);
+      opacity: 0;
+      transition: all var(--t-med);
+      pointer-events: none;
+    }
+
+    @media (min-width: 1024px) {
+      .hud-toast {
+        bottom: 24px;
+        right: 24px;
+        left: auto;
+      }
+    }
+
+    .hud-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
+  <a href="#main-content" class="skip-link">Skip to Main Content</a>
+
+  <!-- Desktop Cursor Reticle -->
+  <div class="cursor-reticle" id="cursor-reticle" aria-hidden="true"></div>
+
+  <!-- Ambient Atmospheric Layer -->
+  <div class="ambient-canvas-wrap" aria-hidden="true">
+    <canvas id="particle-canvas"></canvas>
+  </div>
+  <div class="telemetry-grid-overlay" aria-hidden="true"></div>
+  <div class="scanline-overlay" aria-hidden="true"></div>
+  <div class="cinematic-vignette" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       NAVIGATION HEADER
+       ======================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="nav-inner">
+      <a href="#home" class="brand-mark" aria-label="Souvik Sarkar Home">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">SOUVIK SARKAR</span>
+          <span class="brand-sub">DOOARS IDENTITY OS</span>
+        </span>
+      </a>
+
+      <!-- Desktop Horizontal HUD Navigation -->
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-section="home">Home</a>
+        <a href="#origin" class="nav-link" data-section="origin">Origin</a>
+        <a href="#academics" class="nav-link" data-section="academics">NCERT Academics</a>
+        <a href="#journey" class="nav-link" data-section="journey">Journey</a>
+        <a href="#interests" class="nav-link" data-section="interests">Interests</a>
+        <a href="#region" class="nav-link" data-section="region">Region</a>
+        <a href="#command-center" class="nav-link" data-section="command-center">Terminal</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <!-- Atmosphere Switcher & Mobile Menu Toggle -->
+      <div class="nav-controls">
+        <div class="theme-switcher" role="group" aria-label="Atmosphere Color Mode">
+          <button type="button" class="theme-btn active" data-set-theme="cyan" aria-pressed="true" title="Cyan HUD">
+            <span class="swatch" aria-hidden="true"></span>
+            <span class="theme-btn-label">Cyan HUD</span>
+          </button>
+          <button type="button" class="theme-btn" data-set-theme="emerald" aria-pressed="false" title="Dooars Emerald">
+            <span class="swatch" aria-hidden="true"></span>
+            <span class="theme-btn-label">Emerald</span>
+          </button>
+          <button type="button" class="theme-btn" data-set-theme="violet" aria-pressed="false" title="Twilight Violet">
+            <span class="swatch" aria-hidden="true"></span>
+            <span class="theme-btn-label">Violet</span>
+          </button>
+        </div>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-open" aria-label="Open Full Menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Over Navigation Drawer -->
+  <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation Drawer" aria-hidden="true">
+    <div>
+      <div class="drawer-header">
+        <span class="mono" style="font-size: 0.74rem; color: var(--accent); letter-spacing: 0.12em;">SYSTEM DIRECTORY // OS</span>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-close" aria-label="Close Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="drawer-links" aria-label="Mobile Section Links">
+        <a href="#home" class="drawer-link active" data-section="home"><span>01 // Home</span><span>→</span></a>
+        <a href="#origin" class="drawer-link" data-section="origin"><span>02 // My Origin</span><span>→</span></a>
+        <a href="#academics" class="drawer-link" data-section="academics"><span>03 // NCERT Academics</span><span>→</span></a>
+        <a href="#journey" class="drawer-link" data-section="journey"><span>04 // My Journey</span><span>→</span></a>
+        <a href="#interests" class="drawer-link" data-section="interests"><span>05 // Interests</span><span>→</span></a>
+        <a href="#region" class="drawer-link" data-section="region"><span>06 // My Region</span><span>→</span></a>
+        <a href="#command-center" class="drawer-link" data-section="command-center"><span>07 // Command Center</span><span>→</span></a>
+        <a href="#contact" class="drawer-link" data-section="contact"><span>08 // Contact Portal</span><span>→</span></a>
+      </nav>
+    </div>
+
+    <div class="mono" style="font-size: 0.68rem; color: var(--text-dim); padding-top: 12px; border-top: 1px solid var(--border-subtle);">
+      PM SHRI JNV BAROBISHA<br />
+      BIRPARA • ALIPURDUAR • NORTH BENGAL
+    </div>
+  </aside>
+
+  <!-- Mobile Thumb-Friendly Floating Bottom Quick-Nav Dock -->
+  <nav class="mobile-bottom-dock" aria-label="Quick Mobile Dock">
+    <a href="#home" class="dock-item active" data-section="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+      <span>Home</span>
+    </a>
+    <a href="#origin" class="dock-item" data-section="origin">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+      <span>Origin</span>
+    </a>
+    <a href="#academics" class="dock-item" data-section="academics">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+      <span>NCERT</span>
+    </a>
+    <a href="#command-center" class="dock-item" data-section="command-center">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+      <span>Shell</span>
+    </a>
+    <a href="#contact" class="dock-item" data-section="contact">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <!-- ========================================================================
+       MAIN CONTENT
+       ======================================================================== -->
+  <main id="main-content">
+
+    <!-- ======================================================================
+         SECTION 1: HERO EXPERIENCE
+         ====================================================================== -->
+    <section id="home" class="hero-section" aria-label="Hero Introduction">
+      <svg class="hero-landscape-backdrop" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="foothillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#05080E" stop-opacity="0.96" />
+          </linearGradient>
+        </defs>
+        <path d="M0,310 Q240,180 480,260 T960,210 T1440,270 L1440,420 L0,420 Z" fill="url(#foothillGrad)" />
+        <path d="M0,350 Q360,250 720,320 T1440,290 L1440,420 L0,420 Z" fill="#070B14" opacity="0.88" />
+      </svg>
+
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Left Column -->
+          <div>
+            <div class="identity-status-bar">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>DOOARS CYBER-BOTANICAL // IDENTITY OS</span>
+            </div>
+
+            <h1 class="hero-headline">SOUVIK SARKAR</h1>
+
+            <p class="hero-subheadline">Curiosity Beyond Boundaries. Creativity Without Limits.</p>
+
+            <p class="hero-intro">
+              A student from North Bengal exploring the world of technology, digital creativity and innovation. Building knowledge, discovering possibilities and shaping a future through continuous learning.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#academics" class="btn btn-primary">Open NCERT Command Center</a>
+              <a href="#origin" class="btn btn-secondary">Explore My Origin</a>
+            </div>
+
+            <div class="hero-tags" aria-label="Identity Pillars">
+              <span class="hero-tag">Student</span>
+              <span class="hero-tag">Technology Enthusiast</span>
+              <span class="hero-tag">Aspiring Digital Creator</span>
+              <span class="hero-tag">PM SHRI JNV Barobisha</span>
+            </div>
+          </div>
+
+          <!-- Right Column: Holographic Biometric Core & Live Regional Telemetry -->
+          <aside class="hud-panel telemetry-card" aria-label="Live Regional Telemetry">
+            <div class="telemetry-header">
+              <span>BIOMETRIC &amp; REGIONAL TELEMETRY</span>
+              <span>IST // LIVE</span>
+            </div>
+
+            <div class="biometric-orbital-wrap">
+              <!-- Animated Holographic Orbital SVG Core -->
+              <svg class="orbital-svg" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="44" fill="none" stroke="var(--accent)" stroke-opacity="0.25" stroke-width="1" />
+                <circle class="orbit-ring-slow" cx="50" cy="50" r="37" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="14 8 4 8" />
+                <circle class="orbit-ring-rev" cx="50" cy="50" r="27" fill="none" stroke="var(--accent-secondary)" stroke-width="1.4" stroke-dasharray="18 10" />
+                <polygon points="50,34 64,42 64,58 50,66 36,58 36,42" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4" />
+                <circle cx="50" cy="50" r="4" fill="var(--accent)" />
+              </svg>
+
+              <div>
+                <div class="telemetry-time" id="ist-clock" aria-live="off">--:--:--</div>
+                <div class="telemetry-date" id="ist-date">Synchronizing IST...</div>
+              </div>
+            </div>
+
+            <div class="telemetry-rows">
+              <div class="telemetry-row">
+                <span class="telemetry-label">Zone</span>
+                <span class="telemetry-value">Indian Standard Time (UTC+5:30)</span>
+              </div>
+              <div class="telemetry-row">
+                <span class="telemetry-label">Region</span>
+                <span class="telemetry-value">North Bengal, India</span>
+              </div>
+              <div class="telemetry-row">
+                <span class="telemetry-label">District</span>
+                <span class="telemetry-value">Alipurduar, West Bengal</span>
+              </div>
+              <div class="telemetry-row">
+                <span class="telemetry-label">Home Base</span>
+                <span class="telemetry-value">Birpara, Madarihat Block</span>
+              </div>
+              <div class="telemetry-row">
+                <span class="telemetry-label">Campus</span>
+                <span class="telemetry-value">PM SHRI JNV, Barobisha</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: MY ORIGIN — GEOGRAPHICAL HIERARCHY
+         ====================================================================== -->
+    <section id="origin" aria-labelledby="origin-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">02 // MY ORIGIN</span>
+          <h2 class="section-title" id="origin-heading">Grounded in Heritage, Oriented Toward the Future</h2>
+          <p class="section-subtitle">
+            Explore the geographical and cultural layers connecting Birpara village in the Dooars foothills to the broader landscape of India.
+          </p>
+        </div>
+
+        <div class="origin-layout reveal">
+          <!-- Vertical Geographical Hierarchy -->
+          <div class="hud-panel hierarchy-chain" role="tablist" aria-label="Geographical Hierarchy">
+            <button type="button" class="hierarchy-node active" data-origin="india" role="tab" aria-selected="true">INDIA</button>
+            <span class="hierarchy-arrow" aria-hidden="true">↓</span>
+            <button type="button" class="hierarchy-node" data-origin="west-bengal" role="tab" aria-selected="false">WEST BENGAL</button>
+            <span class="hierarchy-arrow" aria-hidden="true">↓</span>
+            <button type="button" class="hierarchy-node" data-origin="north-bengal" role="tab" aria-selected="false">NORTH BENGAL</button>
+            <span class="hierarchy-arrow" aria-hidden="true">↓</span>
+            <button type="button" class="hierarchy-node" data-origin="alipurduar" role="tab" aria-selected="false">ALIPURDUAR DISTRICT</button>
+            <span class="hierarchy-arrow" aria-hidden="true">↓</span>
+            <button type="button" class="hierarchy-node" data-origin="madarihat" role="tab" aria-selected="false">MADARIHAT BLOCK</button>
+            <span class="hierarchy-arrow" aria-hidden="true">↓</span>
+            <button type="button" class="hierarchy-node" data-origin="birpara" role="tab" aria-selected="false">BIRPARA</button>
+          </div>
+
+          <!-- Interactive Identity Cards & Animated Info Panel -->
+          <div class="origin-detail-stage">
+            <div class="origin-cards-grid">
+              <button type="button" class="origin-mini-card active" data-origin="india">
+                <div class="origin-mini-level">Level 01 // Nation</div>
+                <div class="origin-mini-name">India</div>
+              </button>
+              <button type="button" class="origin-mini-card" data-origin="west-bengal">
+                <div class="origin-mini-level">Level 02 // State</div>
+                <div class="origin-mini-name">West Bengal</div>
+              </button>
+              <button type="button" class="origin-mini-card" data-origin="north-bengal">
+                <div class="origin-mini-level">Level 03 // Sub-Region</div>
+                <div class="origin-mini-name">North Bengal</div>
+              </button>
+              <button type="button" class="origin-mini-card" data-origin="alipurduar">
+                <div class="origin-mini-level">Level 04 // District</div>
+                <div class="origin-mini-name">Alipurduar</div>
+              </button>
+              <button type="button" class="origin-mini-card" data-origin="madarihat">
+                <div class="origin-mini-level">Level 05 // Block</div>
+                <div class="origin-mini-name">Madarihat</div>
+              </button>
+              <button type="button" class="origin-mini-card" data-origin="birpara">
+                <div class="origin-mini-level">Level 06 // Village</div>
+                <div class="origin-mini-name">Birpara</div>
+              </button>
+            </div>
+
+            <article class="hud-panel origin-inspector" id="origin-inspector" aria-live="polite">
+              <div class="origin-inspector-top">
+                <div>
+                  <div class="eyebrow" id="origin-level-tag">LEVEL 01 // NATIONAL IDENTITY</div>
+                  <h3 class="origin-inspector-title" id="origin-title">India</h3>
+                </div>
+                <span class="origin-badge" id="origin-badge">Digital &amp; Educational Horizon</span>
+              </div>
+
+              <p id="origin-description" style="color: var(--text-secondary); line-height: 1.7;">
+                A rapidly evolving technological and academic ecosystem where young learners across rural and urban regions are connecting to global knowledge networks and digital creation tools.
+              </p>
+
+              <div class="origin-meta-grid">
+                <div class="origin-meta-box">
+                  <div class="origin-meta-label">Location Context</div>
+                  <p id="origin-context" style="font-size: 0.88rem; color: var(--text-primary);">
+                    South Asia — Home to diverse cultures, languages, and a growing generation of student builders and researchers.
+                  </p>
+                </div>
+                <div class="origin-meta-box">
+                  <div class="origin-meta-label">Regional Characteristics</div>
+                  <p id="origin-characteristics" style="font-size: 0.88rem; color: var(--text-primary);">
+                    Rich intellectual tradition paired with expanding digital connectivity and youth-driven curiosity.
+                  </p>
+                </div>
+                <div class="origin-meta-box">
+                  <div class="origin-meta-label">Personal Connection</div>
+                  <p id="origin-connection" style="font-size: 0.88rem; color: var(--text-primary);">
+                    Represents the broader canvas of opportunity that motivates Souvik's academic discipline and digital exploration.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: ACADEMIC COMMAND CENTER (NCERT CLASS IX & X STUDIO)
+         ====================================================================== -->
+    <section id="academics" aria-labelledby="academics-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">03 // NCERT LEARNING OPERATING SYSTEM</span>
+          <h2 class="section-title" id="academics-heading">ACADEMIC COMMAND CENTER</h2>
+          <p class="section-subtitle">
+            Structured around the official NCERT (CBSE / JNV) Class IX &amp; Class X curriculum. Browse chapters, track study status, edit live notes, and export your personal study vault.
+          </p>
+        </div>
+
+        <!-- Institution & NCERT Class Controls Banner -->
+        <div class="hud-panel academic-banner reveal">
+          <div>
+            <div class="mono" style="font-size: 0.68rem; color: var(--accent); letter-spacing: 0.12em; margin-bottom: 3px;">AFFILIATED INSTITUTION // NCERT CURRICULUM</div>
+            <div class="academic-inst-title">PM SHRI JAWAHAR NAVODAYA VIDYALAYA, BAROBISHA, ALIPURDUAR</div>
+          </div>
+
+          <div class="academic-toolbar">
+            <!-- Class IX / Class X Switcher -->
+            <div class="class-toggle-group" role="group" aria-label="Select NCERT Class">
+              <button type="button" class="class-toggle-btn active" data-ncert-class="9" aria-pressed="true">Class IX (NCERT)</button>
+              <button type="button" class="class-toggle-btn" data-ncert-class="10" aria-pressed="false">Class X (NCERT)</button>
+            </div>
+
+            <button type="button" class="btn btn-ghost" id="export-notes-btn" title="Download all notes as JSON">Export Notes</button>
+            <button type="button" class="btn btn-ghost" id="reset-academic-data" title="Restore default placeholders">Reset</button>
+          </div>
+        </div>
+
+        <!-- Module Navigation Tabs (Horizontal Scroll Pills on Mobile) -->
+        <div class="academic-tabs h-scroll-pills reveal" role="tablist" aria-label="Academic Command Center Modules">
+          <button type="button" class="acad-tab-btn active" data-acad-tab="subjects" role="tab" aria-selected="true">A. NCERT Chapter Studio</button>
+          <button type="button" class="acad-tab-btn" data-acad-tab="resources" role="tab" aria-selected="false">B. NCERT Notes Vault</button>
+          <button type="button" class="acad-tab-btn" data-acad-tab="progress" role="tab" aria-selected="false">C. Progress &amp; Focus Timer</button>
+          <button type="button" class="acad-tab-btn" data-acad-tab="profile" role="tab" aria-selected="false">D. Academic Profile</button>
+          <button type="button" class="acad-tab-btn" data-acad-tab="acad-journey" role="tab" aria-selected="false">E. Academic Roadmap</button>
+        </div>
+
+        <!-- MODULE A: NCERT SUBJECTS & CHAPTER STUDY WORKSPACE -->
+        <div class="acad-module-panel active" id="acad-panel-subjects" role="tabpanel">
+          <div class="subjects-layout">
+            <div class="subject-list-nav h-scroll-pills" role="tablist" aria-label="NCERT Subjects">
+              <button type="button" class="subject-btn active" data-subject="mathematics"><span>Mathematics (NCERT)</span><span>→</span></button>
+              <button type="button" class="subject-btn" data-subject="science"><span>Science (NCERT)</span><span>→</span></button>
+              <button type="button" class="subject-btn" data-subject="social-science"><span>Social Science (NCERT)</span><span>→</span></button>
+              <button type="button" class="subject-btn" data-subject="english"><span>English (NCERT)</span><span>→</span></button>
+              <button type="button" class="subject-btn" data-subject="bengali"><span>Bengali (Sahitya)</span><span>→</span></button>
+              <button type="button" class="subject-btn" data-subject="it"><span>Information Tech (402)</span><span>→</span></button>
+            </div>
+
+            <div class="hud-panel subject-detail-card">
+              <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.9rem;">
+                <div>
+                  <span class="mono" id="subject-class-badge" style="font-size: 0.68rem; color: var(--accent); letter-spacing: 0.12em;">NCERT CLASS IX // CHAPTER WORKSPACE</span>
+                  <h3 id="subject-active-title" style="font-family: var(--font-display); font-size: clamp(1.25rem, 3vw, 1.55rem);">Mathematics</h3>
+                </div>
+                <span class="mono" style="font-size: 0.68rem; color: var(--text-dim);">Auto-saved locally</span>
+              </div>
+
+              <!-- NCERT Chapter Browser -->
+              <div class="ncert-chapter-explorer">
+                <div class="ncert-explorer-head">
+                  <span class="mono" style="font-size: 0.72rem; color: var(--accent); font-weight: 600;" id="chapter-count-label">SELECT NCERT CHAPTER (12 CHAPTERS)</span>
+                  <input type="search" id="ncert-chapter-search" class="ncert-search-input" placeholder="Search NCERT chapter name..." aria-label="Search NCERT chapter name" />
+                </div>
+
+                <div class="ncert-chapters-grid" id="ncert-chapters-grid" role="listbox" aria-label="NCERT Chapters List"></div>
+
+                <!-- Selected Chapter Live Note Card -->
+                <div class="active-chapter-workspace" id="active-chapter-workspace">
+                  <div class="chapter-status-row">
+                    <div>
+                      <span class="mono" style="font-size: 0.65rem; color: var(--accent);" id="active-ch-code">CH 01 // NCERT</span>
+                      <h4 id="active-ch-title" style="font-family: var(--font-display); font-size: 1.08rem; color: var(--text-primary);">Number Systems</h4>
+                    </div>
+
+                    <div class="status-pills" role="group" aria-label="Chapter Mastery Status">
+                      <button type="button" class="status-pill-btn active" data-status="Revising">Revising</button>
+                      <button type="button" class="status-pill-btn" data-status="Mastered">Mastered</button>
+                      <button type="button" class="status-pill-btn" data-status="Pending">Pending</button>
+                    </div>
+                  </div>
+
+                  <div style="margin-bottom: 0.75rem;">
+                    <span class="subject-field-label">NCERT Core Syllabus &amp; Key Concepts</span>
+                    <p id="active-ch-summary" style="font-size: 0.86rem; color: var(--text-secondary); line-height: 1.55;"></p>
+                  </div>
+
+                  <div>
+                    <label class="subject-field-label" for="active-ch-note-input">Personal Chapter Notes &amp; Formulas (Live Editable)</label>
+                    <textarea id="active-ch-note-input" class="subject-editable-area" placeholder="Write your NCERT chapter notes, key formulas, or important theorems here..."></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Subject Overview Editable Fields -->
+              <div class="subject-fields-grid">
+                <div class="subject-field-box">
+                  <label class="subject-field-label" for="subj-intro">Subject Overview</label>
+                  <textarea id="subj-intro" class="subject-editable-area" data-subj-field="intro"></textarea>
+                </div>
+                <div class="subject-field-box">
+                  <label class="subject-field-label" for="subj-concepts">Core NCERT Pillars</label>
+                  <textarea id="subj-concepts" class="subject-editable-area" data-subj-field="concepts"></textarea>
+                </div>
+                <div class="subject-field-box">
+                  <label class="subject-field-label" for="subj-notes">General Subject Notes</label>
+                  <textarea id="subj-notes" class="subject-editable-area" data-subj-field="notes"></textarea>
+                </div>
+                <div class="subject-field-box">
+                  <label class="subject-field-label" for="subj-goals">Target Learning Goals</label>
+                  <textarea id="subj-goals" class="subject-editable-area" data-subj-field="goals"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE B: NCERT NOTES & RESOURCES VAULT -->
+        <div class="acad-module-panel" id="acad-panel-resources" role="tabpanel">
+          <div class="resources-accordion">
+            <div class="hud-panel resource-item open">
+              <button type="button" class="resource-trigger" aria-expanded="true">
+                <span>01 // NCERT Mathematics Formula &amp; Theorem Vault</span>
+                <span class="resource-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="resource-body">
+                <p contenteditable="true" data-storage-key="res_math_vault">
+                  [Editable NCERT Notes] Key focus chapters: Number Systems &amp; Real Numbers (Euclid's Division, Irrationality proofs), Polynomials (Remainder &amp; Factor Theorems), Coordinate Geometry, Triangles (Similarity &amp; Congruence criteria), Trigonometry Identities, Mensuration, and Statistics.
+                </p>
+                <div class="ncert-vault-tags">
+                  <span class="vault-tag">Ch: Number Systems / Real Numbers</span>
+                  <span class="vault-tag">Ch: Polynomials &amp; Quadratic Eq.</span>
+                  <span class="vault-tag">Ch: Triangles &amp; Circles</span>
+                  <span class="vault-tag">Ch: Trigonometry &amp; Mensuration</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hud-panel resource-item">
+              <button type="button" class="resource-trigger" aria-expanded="false">
+                <span>02 // NCERT Science Concept &amp; Lab Dossier (Physics, Chemistry, Biology)</span>
+                <span class="resource-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="resource-body">
+                <p contenteditable="true" data-storage-key="res_sci_vault">
+                  [Editable NCERT Notes] Organized across three pillars: Chemistry (Matter, Atoms &amp; Molecules, Chemical Reactions, Acids/Bases, Carbon Compounds), Biology (The Fundamental Unit of Life, Tissues, Life Processes, Control &amp; Coordination, Heredity), and Physics (Motion, Force &amp; Laws, Gravitation, Light Reflection/Refraction, Electricity &amp; Magnetism).
+                </p>
+                <div class="ncert-vault-tags">
+                  <span class="vault-tag">Ch: Atoms &amp; Chemical Reactions</span>
+                  <span class="vault-tag">Ch: Cell, Tissues &amp; Life Processes</span>
+                  <span class="vault-tag">Ch: Motion, Light &amp; Electricity</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hud-panel resource-item">
+              <button type="button" class="resource-trigger" aria-expanded="false">
+                <span>03 // NCERT Social Science Atlas (History, Geography, Civics, Economics)</span>
+                <span class="resource-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="resource-body">
+                <p contenteditable="true" data-storage-key="res_sst_vault">
+                  [Editable NCERT Notes] Comprehensive timeline and map notes covering India and the Contemporary World (French Revolution, Nationalism in Europe &amp; India), Contemporary India (Physical Features, Drainage, Climate, Resources &amp; Agriculture), Democratic Politics (Constitutional Design, Power-sharing, Federalism), and Economics (People as Resource, Development, Money &amp; Credit).
+                </p>
+                <div class="ncert-vault-tags">
+                  <span class="vault-tag">History: Nationalism &amp; Revolutions</span>
+                  <span class="vault-tag">Geography: India Physical &amp; Resources</span>
+                  <span class="vault-tag">Civics &amp; Economics Synthesis</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hud-panel resource-item">
+              <button type="button" class="resource-trigger" aria-expanded="false">
+                <span>04 // NCERT English &amp; Bengali Literature Compendium</span>
+                <span class="resource-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="resource-body">
+                <p contenteditable="true" data-storage-key="res_lang_vault">
+                  [Editable NCERT Notes] English Beehive, Moments, First Flight &amp; Footprints Without Feet chapter themes, character sketches, and poetic devices—paired with Bengali Sahitya prose &amp; poetry analysis (Chuti, Chithi, Nobonobo Srishti, Abar Asibo Phire) and formal grammar practice.
+                </p>
+                <div class="ncert-vault-tags">
+                  <span class="vault-tag">Beehive &amp; First Flight</span>
+                  <span class="vault-tag">Moments &amp; Footprints</span>
+                  <span class="vault-tag">Bengali Sahitya &amp; Vyakaran</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hud-panel resource-item">
+              <button type="button" class="resource-trigger" aria-expanded="false">
+                <span>05 // Information Technology (CBSE Code 402) Practical &amp; Digital Lab</span>
+                <span class="resource-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="resource-body">
+                <p contenteditable="true" data-storage-key="res_it_vault">
+                  [Editable NCERT Notes] Employability Skills (Communication, Self-Management, ICT, Entrepreneurial &amp; Green Skills) + Subject-Specific Skills (Digital Documentation, Electronic Spreadsheet, Relational Database Management &amp; SQL queries, Web Applications &amp; Cyber Security).
+                </p>
+                <div class="ncert-vault-tags">
+                  <span class="vault-tag">Part A: Employability &amp; ICT Skills</span>
+                  <span class="vault-tag">Part B: RDBMS, Spreadsheets &amp; Web</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE C: LEARNING PROGRESS & FOCUS TIMER -->
+        <div class="acad-module-panel" id="acad-panel-progress" role="tabpanel">
+          <div class="progress-grid">
+            <div class="hud-panel progress-card">
+              <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 0.75rem;">
+                <h3 style="font-family: var(--font-display); font-size: 1.15rem;">NCERT Syllabus Study Trackers</h3>
+                <span class="mono" style="font-size: 0.68rem; color: var(--accent);">[Self-Paced Study Sliders]</span>
+              </div>
+              <p style="font-size: 0.82rem; color: var(--text-dim); margin-bottom: 1.15rem;">
+                Drag sliders to record personal NCERT chapter study completion.
+              </p>
+
+              <div id="progress-sliders-container"></div>
+            </div>
+
+            <div class="hud-panel progress-card" style="display: flex; flex-direction: column; gap: 1.15rem;">
+              <!-- Interactive Deep-Focus Study Timer -->
+              <div class="pomodoro-box">
+                <div class="mono" style="font-size: 0.68rem; color: var(--accent); letter-spacing: 0.12em;">DEEP FOCUS STUDY TIMER // 25:00</div>
+                <div class="pomodoro-clock" id="pomodoro-display">25:00</div>
+                <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;">
+                  <button type="button" class="btn btn-primary" id="pomo-start" style="min-height: 38px; padding: 0 14px;">Start</button>
+                  <button type="button" class="btn btn-secondary" id="pomo-pause" style="min-height: 38px; padding: 0 14px;">Pause</button>
+                  <button type="button" class="btn btn-ghost" id="pomo-reset" style="min-height: 38px; padding: 0 12px;">Reset</button>
+                </div>
+              </div>
+
+              <div>
+                <h3 style="font-family: var(--font-display); font-size: 1.08rem; margin-bottom: 0.65rem;">Study Milestones (Editable)</h3>
+                <ul class="milestone-list">
+                  <li class="milestone-item">
+                    <span class="milestone-dot" aria-hidden="true"></span>
+                    <span contenteditable="true" data-storage-key="milestone_1">[Editable] Structured daily NCERT chapter revision routine at PM SHRI JNV Barobisha.</span>
+                  </li>
+                  <li class="milestone-item">
+                    <span class="milestone-dot" aria-hidden="true"></span>
+                    <span contenteditable="true" data-storage-key="milestone_2">[Editable] Organized digital chapter notes across Mathematics, Science, and IT.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE D: ACADEMIC PROFILE -->
+        <div class="acad-module-panel" id="acad-panel-profile" role="tabpanel">
+          <div class="profile-grid">
+            <div class="hud-panel profile-card">
+              <h3>01 // Student Identity</h3>
+              <p contenteditable="true" data-storage-key="profile_intro" style="color: var(--text-secondary); font-size: 0.9rem;">
+                Souvik Sarkar — A dedicated student combining core NCERT school academics with self-driven exploration in web technologies, artificial intelligence, and structured problem solving.
+              </p>
+            </div>
+            <div class="hud-panel profile-card">
+              <h3>02 // Institution</h3>
+              <p contenteditable="true" data-storage-key="profile_inst" style="color: var(--text-secondary); font-size: 0.9rem;">
+                PM SHRI Jawahar Navodaya Vidyalaya (JNV), Barobisha, Alipurduar district, West Bengal — fostering residential discipline, holistic learning, and scientific temper.
+              </p>
+            </div>
+            <div class="hud-panel profile-card">
+              <h3>03 // Academic Strengths</h3>
+              <p contenteditable="true" data-storage-key="profile_interests" style="color: var(--text-secondary); font-size: 0.9rem;">
+                Mathematics, NCERT Sciences, Information Technology (Code 402), modern web architecture, AI literacy, and visual design.
+              </p>
+            </div>
+            <div class="hud-panel profile-card">
+              <h3>04 // Learning Objectives</h3>
+              <p contenteditable="true" data-storage-key="profile_goals" style="color: var(--text-secondary); font-size: 0.9rem;">
+                [Editable Goal] Build deep conceptual clarity across every NCERT chapter, maintain consistent daily study habits, and apply classroom logic to digital projects.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE E: ACADEMIC ROADMAP -->
+        <div class="acad-module-panel" id="acad-panel-acad-journey" role="tabpanel">
+          <div class="journey-timeline">
+            <div class="hud-panel timeline-node">
+              <div class="timeline-phase">Phase 01 // Foundation</div>
+              <h3 class="timeline-title" contenteditable="true" data-storage-key="acad_j_1_t">Early Curiosity in Birpara</h3>
+              <p contenteditable="true" data-storage-key="acad_j_1_d" style="color: var(--text-secondary); font-size: 0.9rem;">
+                Cultivating early observation skills, numerical reasoning, and foundational literacy in Birpara, North Bengal.
+              </p>
+            </div>
+            <div class="hud-panel timeline-node">
+              <div class="timeline-phase">Phase 02 // Residential Excellence</div>
+              <h3 class="timeline-title" contenteditable="true" data-storage-key="acad_j_2_t">PM SHRI JNV Barobisha</h3>
+              <p contenteditable="true" data-storage-key="acad_j_2_d" style="color: var(--text-secondary); font-size: 0.9rem;">
+                Embracing structured NCERT academics, collaborative peer learning, and disciplined residential life in Alipurduar.
+              </p>
+            </div>
+            <div class="hud-panel timeline-node">
+              <div class="timeline-phase">Phase 03 // Digital Creation</div>
+              <h3 class="timeline-title" contenteditable="true" data-storage-key="acad_j_3_t">Web Engineering &amp; AI Literacy</h3>
+              <p contenteditable="true" data-storage-key="acad_j_3_d" style="color: var(--text-secondary); font-size: 0.9rem;">
+                Applying HTML, CSS, JavaScript, and AI concepts to transform study notes into interactive digital workspaces.
+              </p>
+            </div>
+            <div class="hud-panel timeline-node">
+              <div class="timeline-phase">Phase 04 // Future Horizon</div>
+              <h3 class="timeline-title" contenteditable="true" data-storage-key="acad_j_4_t">Higher Technological Studies &amp; Innovation</h3>
+              <p contenteditable="true" data-storage-key="acad_j_4_d" style="color: var(--text-secondary); font-size: 0.9rem;">
+                Aspiring to engineer meaningful software solutions and contribute positively from North Bengal to the global tech ecosystem.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: MY JOURNEY
+         ====================================================================== -->
+    <section id="journey" aria-labelledby="journey-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">04 // CHRONICLE OF GROWTH</span>
+          <h2 class="section-title" id="journey-heading">My Journey: Curiosity in Motion</h2>
+          <p class="section-subtitle">
+            A continuous progression from early questions about how systems work to designing interactive digital experiences.
+          </p>
+        </div>
+
+        <div class="journey-timeline reveal">
+          <article class="hud-panel timeline-node">
+            <div class="timeline-phase">Stage 01 // Roots</div>
+            <h3 class="timeline-title">Growing Up in the Dooars</h3>
+            <p style="color: var(--text-secondary); font-size: 0.92rem;">
+              Raised in Birpara within Madarihat block of Alipurduar district, surrounded by misty tea gardens, lush forest corridors, and a close-knit community that nurtured patience and observation.
+            </p>
+          </article>
+
+          <article class="hud-panel timeline-node">
+            <div class="timeline-phase">Stage 02 // Discipline &amp; Community</div>
+            <h3 class="timeline-title">Joining PM SHRI Jawahar Navodaya Vidyalaya, Barobisha</h3>
+            <p style="color: var(--text-secondary); font-size: 0.92rem;">
+              Stepping into a dynamic residential learning environment that encourages self-reliance, academic rigor, cultural exchange, and balanced intellectual growth.
+            </p>
+          </article>
+
+          <article class="hud-panel timeline-node">
+            <div class="timeline-phase">Stage 03 // Digital Awakening</div>
+            <h3 class="timeline-title">Discovering Web Development &amp; AI</h3>
+            <p style="color: var(--text-secondary); font-size: 0.92rem;">
+              Developing a fascination with how code, interface design, and artificial intelligence transform ideas into interactive tools accessible to anyone.
+            </p>
+          </article>
+
+          <article class="hud-panel timeline-node">
+            <div class="timeline-phase">Stage 04 // Horizon</div>
+            <h3 class="timeline-title">Shaping Future Potential</h3>
+            <p style="color: var(--text-secondary); font-size: 0.92rem;">
+              Focused on continuous learning—combining strong academic fundamentals with creative technology to grow into an impactful future creator and problem solver.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: MY INTERESTS — DIGITAL EXPLORATION HUB
+         ====================================================================== -->
+    <section id="interests" aria-labelledby="interests-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">05 // DIGITAL EXPLORATION HUB</span>
+          <h2 class="section-title" id="interests-heading">Domains of Curiosity &amp; Creation</h2>
+          <p class="section-subtitle">
+            Filter and inspect the core disciplines driving Souvik Sarkar's daily exploration, creative experiments, and long-term vision.
+          </p>
+        </div>
+
+        <div class="interest-filters h-scroll-pills reveal" role="group" aria-label="Filter Interests by Category">
+          <button type="button" class="filter-btn active" data-filter="all">All Domains</button>
+          <button type="button" class="filter-btn" data-filter="tech-web">Technology &amp; Web</button>
+          <button type="button" class="filter-btn" data-filter="ai">Artificial Intelligence</button>
+          <button type="button" class="filter-btn" data-filter="academics">Academics</button>
+          <button type="button" class="filter-btn" data-filter="creativity">Digital Creativity</button>
+          <button type="button" class="filter-btn" data-filter="photo-video">Photography &amp; Video</button>
+          <button type="button" class="filter-btn" data-filter="innovation">Innovation</button>
+          <button type="button" class="filter-btn" data-filter="vision">Future Vision</button>
+        </div>
+
+        <div class="interests-grid reveal" id="interests-grid">
+          <article class="hud-panel interest-card" data-category="tech-web">
+            <div>
+              <div class="interest-icon-wrap" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <h3 class="interest-title">Technology &amp; Web</h3>
+              <p class="interest-summary">
+                Crafting clean, responsive web interfaces using semantic HTML5, modern CSS architecture, and interactive JavaScript.
+              </p>
+              <div class="interest-expand-panel">
+                Exploring how browser technologies, mobile-first design systems, and lightweight client-side engineering come together to create fast, accessible digital experiences.
+              </div>
+            </div>
+            <button type="button" class="interest-expand-btn" aria-expanded="false">Inspect Module +</button>
+          </article>
+
+          <article class="hud-panel interest-card" data-category="ai">
+            <div>
+              <div class="interest-icon-wrap" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                  <rect x="9" y="9" width="6" height="6"></rect>
+                  <line x1="9" y1="1" x2="9" y2="4"></line>
+                  <line x1="15" y1="1" x2="15" y2="4"></line>
+                  <line x1="9" y1="20" x2="9" y2="23"></line>
+                  <line x1="15" y1="20" x2="15" y2="23"></line>
+                </svg>
+              </div>
+              <h3 class="interest-title">Artificial Intelligence</h3>
+              <p class="interest-summary">
+                Understanding intelligent systems, prompt engineering, and how AI augments human learning and creativity.
+              </p>
+              <div class="interest-expand-panel">
+                Studying the principles behind machine intelligence, responsible AI usage for students, and practical ways intelligent assistants accelerate research and ideation.
+              </div>
+            </div>
+            <button type="button" class="interest-expand-btn" aria-expanded="false">Inspect Module +</button>
+          </article>
+
+          <article class="hud-panel interest-card" data-category="academics">
+            <div>
+              <div class="interest-icon-wrap" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+              </div>
+              <h3 class="interest-title">Academics</h3>
+              <p class="interest-summary">
+                Building strong conceptual foundations in NCERT mathematics, sciences, humanities, and analytical thinking.
+              </p>
+              <div class="interest-expand-panel">
+                Approaching school studies at PM SHRI JNV Barobisha with curiosity—connecting mathematical logic and scientific inquiry to everyday phenomena.
+              </div>
+            </div>
+            <button type="button" class="interest-expand-btn" aria-expanded="false">Inspect Module +</button>
+          </article>
+
+          <article class="hud-panel interest-card" data-category="creativity">
+            <div>
+              <div class="interest-icon-wrap" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <polygon points="12 2 19 21 12 17 5 21 12 2"></polygon>
+                </svg>
+              </div>
+              <h3 class="interest-title">Digital Creativity</h3>
+              <p class="interest-summary">
+                Blending UI/UX aesthetics, typography, atmospheric lighting, and interactive storytelling into memorable interfaces.
+              </p>
+              <div class="interest-expand-panel">
+                Designing visual identities—like the Dooars Cyber-Botanical system—that unite regional warmth with futuristic interface precision.
+              </div>
+            </div>
+            <button type="button" class="interest-expand-btn" aria-expanded="false">Inspect Module +</button>
+          </article>
+
+          <article class="hud-panel interest-card" data-category="photo-video">
+            <div>
+              <div class="interest-icon-wrap" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                  <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+              </div>
+              <h3 class="interest-title">Photography &amp; Video</h3>
+              <p class="interest-summary">
+                Observing light, framing landscapes, and capturing visual narratives inspired by North Bengal's natural scenery.
+              </p>
+              <div class="interest-expand-panel">
+                Appreciating composition, color grading, and visual storytelling—translating the quiet atmosphere of tea estates and misty hills into digital media.
+              </div>
+            </div>
+            <button type="button" class="interest-expand-btn" aria-expanded="false">Inspect Module +</button>
+          </article>
+
+          <article class="hud-panel interest-card" data-category="innovation">
+            <div>
+              <div class="interest-icon-wrap" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="5"></circle>
+                  <line x1="12" y1="1" x2="12" y2="3"></line>
+                  <line x1="12" y1="21" x2="12" y2="23"></line>
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                </svg>
+              </div>
+              <h3 class="interest-title">Innovation</h3>
+              <p class="interest-summary">
+                Questioning conventional workflows and prototyping practical digital tools that solve everyday student challenges.
+              </p>
+              <div class="interest-expand-panel">
+                Focusing on thoughtful problem-solving—turning static textbook notes into interactive dashboards, study organizers, and intuitive interfaces.
+              </div>
+            </div>
+            <button type="button" class="interest-expand-btn" aria-expanded="false">Inspect Module +</button>
+          </article>
+
+          <article class="hud-panel interest-card" data-category="vision">
+            <div>
+              <div class="interest-icon-wrap" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                </svg>
+              </div>
+              <h3 class="interest-title">Future Vision</h3>
+              <p class="interest-summary">
+                Preparing for a future where regional identity and global technology converge through lifelong learning.
+              </p>
+              <div class="interest-expand-panel">
+                Aspiring to develop strong engineering and creative capabilities while demonstrating that world-class curiosity thrives anywhere—from Birpara to the global web.
+              </div>
+            </div>
+            <button type="button" class="interest-expand-btn" aria-expanded="false">Inspect Module +</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 6: MY REGION — NORTH BENGAL & DOOARS
+         ====================================================================== -->
+    <section id="region" aria-labelledby="region-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">06 // REGIONAL ATLAS</span>
+          <h2 class="section-title" id="region-heading">ROOTED IN THE DOOARS. CONNECTED TO THE WORLD.</h2>
+          <p class="section-subtitle">
+            Between the Eastern Himalayan foothills and verdant river plains lies the Dooars—a landscape of emerald tea estates, deep forest corridors, and quiet resilience.
+          </p>
+        </div>
+
+        <div class="region-hero-visual reveal">
+          <svg class="dooars-svg-art" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="skyGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#071019" />
+                <stop offset="50%" stop-color="#0E252B" />
+                <stop offset="100%" stop-color="#09131F" />
+              </linearGradient>
+              <linearGradient id="mistLayer" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.25" />
+                <stop offset="100%" stop-color="#05080E" stop-opacity="0.92" />
+              </linearGradient>
+            </defs>
+            <rect width="1200" height="360" fill="url(#skyGlow)" />
+            <polygon points="0,240 160,120 340,210 530,95 740,205 940,110 1200,220 1200,360 0,360" fill="#0B1B24" />
+            <polygon points="0,270 220,175 450,255 680,155 920,245 1200,170 1200,360 0,360" fill="#0D2428" opacity="0.85" />
+            <path d="M0,285 Q300,235 600,280 T1200,260 L1200,360 L0,360 Z" fill="url(#mistLayer)" />
+            <path d="M0,315 Q400,275 800,315 T1200,295 L1200,360 L0,360 Z" fill="#05080E" />
+          </svg>
+
+          <div class="region-hero-caption">
+            <div class="mono" style="font-size: 0.68rem; color: var(--accent); letter-spacing: 0.12em; margin-bottom: 4px;">
+              EASTERN HIMALAYAN FOOTHILLS // DOOARS CORRIDOR
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-primary); line-height: 1.6;">
+              Misty mornings over sprawling tea gardens, dense Sal forests, and mountain-fed rivers shape an environment of calm focus and deep appreciation for nature.
+            </p>
+          </div>
+        </div>
+
+        <div class="region-grid reveal">
+          <div class="region-cards-stack">
+            <article class="hud-panel region-place-card active" data-region-node="birpara">
+              <div class="mono" style="font-size: 0.65rem; color: var(--accent); margin-bottom: 3px;">HOME VILLAGE</div>
+              <h3>Birpara</h3>
+              <p style="font-size: 0.86rem; color: var(--text-secondary);">
+                A vibrant tea-belt town and village hub in the Dooars, known for its lush surrounding tea estates, warm community spirit, and proximity to the Bhutan foothills.
+              </p>
+            </article>
+
+            <article class="hud-panel region-place-card" data-region-node="madarihat">
+              <div class="mono" style="font-size: 0.65rem; color: var(--accent); margin-bottom: 3px;">ADMINISTRATIVE BLOCK</div>
+              <h3>Madarihat</h3>
+              <p style="font-size: 0.86rem; color: var(--text-secondary);">
+                Gateway to the famed Jaldapara forest ecosystem, characterized by rich biodiversity, riverine grasslands, and scenic Dooars roadways.
+              </p>
+            </article>
+
+            <article class="hud-panel region-place-card" data-region-node="alipurduar">
+              <div class="mono" style="font-size: 0.65rem; color: var(--accent); margin-bottom: 3px;">DISTRICT &amp; CAMPUS</div>
+              <h3>Alipurduar</h3>
+              <p style="font-size: 0.86rem; color: var(--text-secondary);">
+                The easternmost Dooars district of West Bengal, home to Buxa hills, forest reserves, and PM SHRI Jawahar Navodaya Vidyalaya, Barobisha.
+              </p>
+            </article>
+
+            <article class="hud-panel region-place-card" data-region-node="north-bengal">
+              <div class="mono" style="font-size: 0.65rem; color: var(--accent); margin-bottom: 3px;">CULTURAL &amp; GEOGRAPHIC REGION</div>
+              <h3>North Bengal &amp; West Bengal</h3>
+              <p style="font-size: 0.86rem; color: var(--text-secondary);">
+                A unique bridge connecting the Himalayas, the Dooars plains, and the Gangetic delta—blending linguistic heritage with natural grandeur.
+              </p>
+            </article>
+          </div>
+
+          <!-- Topological Spatial Map -->
+          <div class="hud-panel dooars-map-panel">
+            <div>
+              <div class="mono" style="font-size: 0.68rem; color: var(--accent); letter-spacing: 0.12em;">TOPOLOGICAL IDENTITY MAP</div>
+              <h3 style="font-family: var(--font-display); font-size: 1.2rem; margin-top: 3px;">Dooars Spatial Relationship</h3>
+            </div>
+
+            <div class="schematic-map-box">
+              <svg viewBox="0 0 420 260" role="img" aria-label="Schematic regional map connecting Birpara, Madarihat, Barobisha, and Alipurduar in North Bengal">
+                <line x1="0" y1="65" x2="420" y2="65" stroke="rgba(240,248,255,0.06)" />
+                <line x1="0" y1="130" x2="420" y2="130" stroke="rgba(240,248,255,0.06)" />
+                <line x1="0" y1="195" x2="420" y2="195" stroke="rgba(240,248,255,0.06)" />
+                <line x1="105" y1="0" x2="105" y2="260" stroke="rgba(240,248,255,0.06)" />
+                <line x1="210" y1="0" x2="210" y2="260" stroke="rgba(240,248,255,0.06)" />
+                <line x1="315" y1="0" x2="315" y2="260" stroke="rgba(240,248,255,0.06)" />
+
+                <path d="M20,45 Q210,15 400,55" fill="none" stroke="var(--accent)" stroke-opacity="0.35" stroke-dasharray="4 4" />
+                <text x="210" y="26" text-anchor="middle" fill="var(--text-dim)" font-family="'JetBrains Mono', monospace" font-size="9" letter-spacing="2">EASTERN HIMALAYAN FOOTHILLS</text>
+
+                <polyline points="85,115 155,135 255,155 345,125" fill="none" stroke="var(--accent)" stroke-width="2" stroke-opacity="0.7" />
+
+                <g class="map-node-group" data-region-node="birpara">
+                  <circle cx="85" cy="115" r="13" fill="var(--accent)" fill-opacity="0.18" />
+                  <circle cx="85" cy="115" r="5.5" fill="var(--accent)" />
+                  <text x="85" y="95" text-anchor="middle" fill="var(--text-primary)" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">BIRPARA</text>
+                </g>
+
+                <g class="map-node-group" data-region-node="madarihat">
+                  <circle cx="155" cy="135" r="11" fill="var(--accent)" fill-opacity="0.15" />
+                  <circle cx="155" cy="135" r="5" fill="var(--accent)" />
+                  <text x="155" y="160" text-anchor="middle" fill="var(--text-secondary)" font-family="'JetBrains Mono', monospace" font-size="10">MADARIHAT</text>
+                </g>
+
+                <g class="map-node-group" data-region-node="alipurduar">
+                  <circle cx="255" cy="155" r="11" fill="var(--accent)" fill-opacity="0.15" />
+                  <circle cx="255" cy="155" r="5" fill="var(--accent)" />
+                  <text x="255" y="180" text-anchor="middle" fill="var(--text-secondary)" font-family="'JetBrains Mono', monospace" font-size="10">ALIPURDUAR</text>
+                </g>
+
+                <g class="map-node-group" data-region-node="alipurduar">
+                  <circle cx="345" cy="125" r="12" fill="var(--accent-secondary)" fill-opacity="0.2" />
+                  <circle cx="345" cy="125" r="5" fill="var(--accent-secondary)" />
+                  <text x="345" y="105" text-anchor="middle" fill="var(--text-primary)" font-family="'JetBrains Mono', monospace" font-size="10">BAROBISHA (JNV)</text>
+                </g>
+
+                <text x="210" y="238" text-anchor="middle" fill="var(--text-dim)" font-family="'JetBrains Mono', monospace" font-size="9" letter-spacing="1.5">NORTH BENGAL // WEST BENGAL, INDIA</text>
+              </svg>
+            </div>
+
+            <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-secondary); line-height: 1.55;" id="region-map-readout">
+              ACTIVE NODE: BIRPARA — Tea-garden belt in Madarihat block, Alipurduar district.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 7: FUTURISTIC COMMAND CENTER (INTERACTIVE TERMINAL)
+         ====================================================================== -->
+    <section id="command-center" aria-labelledby="terminal-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">07 // INTERACTIVE CONSOLE</span>
+          <h2 class="section-title" id="terminal-heading">Souvik OS // Command Center</h2>
+          <p class="section-subtitle">
+            Query Souvik Sarkar's identity profile, NCERT curriculum overview, regional background, and vision directly through an interactive shell.
+          </p>
+        </div>
+
+        <div class="terminal-window reveal" role="region" aria-label="Interactive Identity Terminal">
+          <div class="terminal-topbar">
+            <div class="terminal-dots" aria-hidden="true">
+              <span class="t-dot red"></span>
+              <span class="t-dot yellow"></span>
+              <span class="t-dot green"></span>
+            </div>
+            <div class="terminal-title">souvik@dooars-os:~ // shell-v2.4</div>
+            <div class="mono" style="font-size: 0.68rem; color: var(--accent);">ONLINE</div>
+          </div>
+
+          <!-- Quick Command Pills (Horizontal Scroll on Mobile) -->
+          <div class="quick-commands-bar h-scroll-pills" role="group" aria-label="Quick Terminal Commands">
+            <button type="button" class="q-cmd-btn" data-cmd="help">help</button>
+            <button type="button" class="q-cmd-btn" data-cmd="about">about</button>
+            <button type="button" class="q-cmd-btn" data-cmd="ncert">ncert</button>
+            <button type="button" class="q-cmd-btn" data-cmd="location">location</button>
+            <button type="button" class="q-cmd-btn" data-cmd="school">school</button>
+            <button type="button" class="q-cmd-btn" data-cmd="subjects">subjects</button>
+            <button type="button" class="q-cmd-btn" data-cmd="interests">interests</button>
+            <button type="button" class="q-cmd-btn" data-cmd="vision">vision</button>
+            <button type="button" class="q-cmd-btn" data-cmd="status">status</button>
+            <button type="button" class="q-cmd-btn" data-cmd="contact">contact</button>
+            <button type="button" class="q-cmd-btn" data-cmd="clear">clear</button>
+          </div>
+
+          <div class="terminal-output" id="terminal-output" aria-live="polite">
+            <div class="term-entry">
+              <div class="term-cmd-line"><span class="term-prompt-symbol">❯</span>boot --identity="Souvik Sarkar" --curriculum="NCERT"</div>
+              <div class="term-response">Welcome to <strong>DOOARS CYBER-BOTANICAL | FUTURE IDENTITY SYSTEM</strong>.
+Type <strong>help</strong> or tap any quick command above to inspect verified identity &amp; NCERT modules.</div>
+            </div>
+          </div>
+
+          <form class="terminal-input-row" id="terminal-form" autocomplete="off">
+            <label for="terminal-input" class="term-prompt-symbol mono" aria-label="Command Prompt">souvik@os:~$</label>
+            <input
+              type="text"
+              id="terminal-input"
+              class="terminal-input"
+              placeholder="Type help, ncert, about, location, vision..."
+              spellcheck="false"
+            />
+            <button type="submit" class="btn btn-primary" style="min-height: 38px; padding: 0 15px;">Run</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 8: DIGITAL CONTACT PORTAL
+         ====================================================================== -->
+    <section id="contact" aria-labelledby="contact-heading" style="border-bottom: none;">
+      <div class="container">
+        <div class="hud-panel contact-portal-card reveal">
+          <span class="eyebrow" style="margin-bottom: 0;">08 // DIGITAL CONTACT PORTAL</span>
+          <h2 class="section-title" id="contact-heading" style="margin-bottom: 0.2rem;">ESTABLISH A CONNECTION</h2>
+          <p style="color: var(--text-secondary); max-width: 530px; font-size: 0.94rem;">
+            Whether for academic discussions, creative technology ideas, or constructive mentorship, feel free to connect directly via email.
+          </p>
+
+          <div class="email-display-box">
+            <span class="email-label">Direct Electronic Mail</span>
+            <a href="mailto:souviksarkar2904@gmail.com" class="email-link" id="email-text">souviksarkar2904@gmail.com</a>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%;">
+            <a href="mailto:souviksarkar2904@gmail.com?subject=Connecting%20via%20Souvik%20Sarkar%20Identity%20Portal" class="btn btn-primary">
+              Send Email Message
+            </a>
+            <button type="button" class="btn btn-secondary" id="copy-email-btn">
+              Copy Email Address
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>SOUVIK SARKAR // DOOARS CYBER-BOTANICAL IDENTITY OS</div>
+      <div>BIRPARA • MADARIHAT • ALIPURDUAR • NORTH BENGAL, INDIA</div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="hud-toast" id="hud-toast" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT ES6+ ENGINE
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. SAFE LOCALSTORAGE HELPER & HUD TOAST
+         ---------------------------------------------------------------------- */
+      const toastEl = document.getElementById('hud-toast');
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2600);
+      }
+
+      const safeStorage = {
+        get(key, fallback = null) {
+          try {
+            const raw = localStorage.getItem(key);
+            return raw === null ? fallback : JSON.parse(raw);
+          } catch (e) {
+            return fallback;
+          }
+        },
+        set(key, val) {
+          try {
+            localStorage.setItem(key, JSON.stringify(val));
+          } catch (e) {
+            // Ignore quota or sandbox errors
+          }
+        },
+        remove(key) {
+          try {
+            localStorage.removeItem(key);
+          } catch (e) {
+            // Ignore
+          }
+        }
+      };
+
+      /* ----------------------------------------------------------------------
+         2. ATMOSPHERE THEME ENGINE (Cyan HUD / Dooars Emerald / Twilight Violet)
+         ---------------------------------------------------------------------- */
+      const themeButtons = document.querySelectorAll('[data-set-theme]');
+      const themeLabels = {
+        cyan: 'Cyan HUD',
+        emerald: 'Dooars Emerald',
+        violet: 'Twilight Violet'
+      };
+      const themeAccentColors = {
+        cyan: '#3EE0FF',
+        emerald: '#52E8AE',
+        violet: '#A98BFF'
+      };
+
+      let currentAccentHex = themeAccentColors.cyan;
+
+      function applyTheme(themeName, announce = false) {
+        const validThemes = ['cyan', 'emerald', 'violet'];
+        const chosen = validThemes.includes(themeName) ? themeName : 'cyan';
+
+        document.documentElement.setAttribute('data-theme', chosen);
+        currentAccentHex = themeAccentColors[chosen];
+
+        themeButtons.forEach((btn) => {
+          const isMatch = btn.getAttribute('data-set-theme') === chosen;
+          btn.classList.toggle('active', isMatch);
+          btn.setAttribute('aria-pressed', String(isMatch));
+        });
+
+        safeStorage.set('souvik_os_theme_v2', chosen);
+        if (announce) {
+          showToast(`Atmosphere switched: ${themeLabels[chosen]}`);
+        }
+      }
+
+      themeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyTheme(btn.getAttribute('data-set-theme'), true);
+        });
+      });
+
+      const savedTheme = safeStorage.get('souvik_os_theme_v2');
+      if (savedTheme) applyTheme(savedTheme, false);
+
+      /* ----------------------------------------------------------------------
+         3. LIVE INDIAN STANDARD TIME (IST) TELEMETRY CLOCK
+         ---------------------------------------------------------------------- */
+      const clockEl = document.getElementById('ist-clock');
+      const dateEl = document.getElementById('ist-date');
+
+      function updateISTClock() {
+        const now = new Date();
+        try {
+          const timeFormatter = new Intl.DateTimeFormat('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: true
+          });
+          const dateFormatter = new Intl.DateTimeFormat('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            weekday: 'short',
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+          });
+
+          if (clockEl) clockEl.textContent = timeFormatter.format(now).toUpperCase();
+          if (dateEl) dateEl.textContent = dateFormatter.format(now) + ' • IST';
+        } catch (err) {
+          const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+          const ist = new Date(utc + 3600000 * 5.5);
+          if (clockEl) clockEl.textContent = ist.toTimeString().split(' ')[0] + ' IST';
+          if (dateEl) dateEl.textContent = ist.toDateString();
+        }
+      }
+
+      updateISTClock();
+      setInterval(updateISTClock, 1000);
+
+      /* ----------------------------------------------------------------------
+         4. NAVIGATION SYSTEM (SCROLL PROGRESS, DESKTOP, DRAWER & MOBILE DOCK)
+         ---------------------------------------------------------------------- */
+      const headerEl = document.getElementById('site-header');
+      const progressBarEl = document.getElementById('scroll-progress-bar');
+      const mobileOpenBtn = document.getElementById('mobile-menu-open');
+      const mobileCloseBtn = document.getElementById('mobile-menu-close');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const mobileBackdrop = document.getElementById('mobile-drawer-backdrop');
+      const allNavLinks = document.querySelectorAll('.nav-link, .drawer-link, .dock-item');
+      const sections = document.querySelectorAll('main section[id]');
+
+      function openMobileDrawer() {
+        mobileDrawer.classList.add('open');
+        mobileBackdrop.classList.add('open');
+        mobileDrawer.setAttribute('aria-hidden', 'false');
+        mobileOpenBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeMobileDrawer() {
+        mobileDrawer.classList.remove('open');
+        mobileBackdrop.classList.remove('open');
+        mobileDrawer.setAttribute('aria-hidden', 'true');
+        mobileOpenBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+
+      if (mobileOpenBtn) mobileOpenBtn.addEventListener('click', openMobileDrawer);
+      if (mobileCloseBtn) mobileCloseBtn.addEventListener('click', closeMobileDrawer);
+      if (mobileBackdrop) mobileBackdrop.addEventListener('click', closeMobileDrawer);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+          closeMobileDrawer();
+        }
+      });
+
+      document.querySelectorAll('.drawer-link').forEach((link) => {
+        link.addEventListener('click', closeMobileDrawer);
+      });
+
+      function handleScroll() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (progressBarEl && docHeight > 0) {
+          const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+          progressBarEl.style.width = `${pct}%`;
+        }
+
+        if (headerEl) {
+          headerEl.classList.toggle('scrolled', scrollTop > 20);
+        }
+
+        let currentId = 'home';
+        const scrollPosition = scrollTop + 180;
+
+        sections.forEach((sec) => {
+          const top = sec.offsetTop;
+          const height = sec.offsetHeight;
+          if (scrollPosition >= top && scrollPosition < top + height) {
+            currentId = sec.getAttribute('id');
+          }
+        });
+
+        allNavLinks.forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('data-section') === currentId);
+        });
+      }
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      /* ----------------------------------------------------------------------
+         5. MY ORIGIN — GEOGRAPHICAL HIERARCHY & IDENTITY INSPECTOR
+         ---------------------------------------------------------------------- */
+      const originData = {
+        india: {
+          level: 'LEVEL 01 // NATIONAL IDENTITY',
+          title: 'India',
+          badge: 'Digital & Educational Horizon',
+          description:
+            'A rapidly evolving technological and academic ecosystem where young learners across rural and urban regions are connecting to global knowledge networks and digital creation tools.',
+          context:
+            'South Asia — Home to diverse cultures, languages, and a growing generation of student builders and researchers.',
+          characteristics:
+            'Rich intellectual tradition paired with expanding digital connectivity and youth-driven curiosity.',
+          connection:
+            "Represents the broader canvas of opportunity that motivates Souvik's academic discipline and digital exploration."
+        },
+        'west-bengal': {
+          level: 'LEVEL 02 // STATE IDENTITY',
+          title: 'West Bengal',
+          badge: 'Literature, Science & Art',
+          description:
+            'A state celebrated for its deep literary heritage, scientific inquiry, artistic expression, and educational dedication stretching from the Bay of Bengal to the Himalayas.',
+          context:
+            'Eastern India — Bridging coastal plains, cultural centers, and northern mountain foothills.',
+          characteristics:
+            'Strong emphasis on analytical thought, bilingual fluency, and creative expression.',
+          connection:
+            "Shapes Souvik's appreciation for both structured academics and expressive digital storytelling."
+        },
+        'north-bengal': {
+          level: 'LEVEL 03 // REGIONAL IDENTITY',
+          title: 'North Bengal',
+          badge: 'Foothills & River Valleys',
+          description:
+            'The northern region of West Bengal, defined by river valleys, misty forests, tea plantations, and views toward the Eastern Himalayas.',
+          context:
+            'Gateway between mainland India, the Himalayan range, and the Northeast.',
+          characteristics:
+            'Serene ecological landscapes, multicultural harmony, and resilient communities.',
+          connection:
+            'Forms the core atmospheric inspiration behind the "Dooars Cyber-Botanical" visual identity.'
+        },
+        alipurduar: {
+          level: 'LEVEL 04 // DISTRICT IDENTITY',
+          title: 'Alipurduar District',
+          badge: 'Heart of the Eastern Dooars',
+          description:
+            'A scenic district in the Dooars belt renowned for wildlife sanctuaries, emerald tea gardens, and educational institutions including PM SHRI JNV Barobisha.',
+          context:
+            'Eastern Dooars region of North Bengal, bordered by lush forest corridors and Bhutan foothills.',
+          characteristics:
+            'High biodiversity, peaceful environment, and a strong sense of local pride.',
+          connection:
+            'Home to both Souvik’s family roots and his academic campus at Barobisha.'
+        },
+        madarihat: {
+          level: 'LEVEL 05 // BLOCK IDENTITY',
+          title: 'Madarihat Block',
+          badge: 'Forest & Tea Corridor',
+          description:
+            'An administrative block in Alipurduar district situated alongside the Jaldapara forest belt and rolling tea estates.',
+          context:
+            'Central-western belt of Alipurduar district in the Dooars plains.',
+          characteristics:
+            'Lush greenery, seasonal monsoon mist, and close harmony between settlements and nature.',
+          connection:
+            'The immediate regional community surrounding Souvik’s home village of Birpara.'
+        },
+        birpara: {
+          level: 'LEVEL 06 // HOME LOCATION',
+          title: 'Birpara',
+          badge: 'Origin Point // Dooars',
+          description:
+            'A welcoming village and tea-industry hub in Madarihat block, Alipurduar district, where Souvik Sarkar’s personal journey and curiosity began.',
+          context:
+            'Birpara village, Madarihat block, Alipurduar district, West Bengal, India.',
+          characteristics:
+            'Surrounded by scenic tea gardens, tranquil mornings, and supportive community values.',
+          connection:
+            'Home base and anchor of identity—proving that big technological dreams can grow from peaceful roots.'
+        }
+      };
+
+      const originTriggers = document.querySelectorAll('[data-origin]');
+      const originInspector = document.getElementById('origin-inspector');
+
+      function selectOrigin(key) {
+        const item = originData[key];
+        if (!item) return;
+
+        originTriggers.forEach((el) => {
+          const active = el.getAttribute('data-origin') === key;
+          el.classList.toggle('active', active);
+          if (el.hasAttribute('aria-selected')) {
+            el.setAttribute('aria-selected', String(active));
+          }
+        });
+
+        document.getElementById('origin-level-tag').textContent = item.level;
+        document.getElementById('origin-title').textContent = item.title;
+        document.getElementById('origin-badge').textContent = item.badge;
+        document.getElementById('origin-description').textContent = item.description;
+        document.getElementById('origin-context').textContent = item.context;
+        document.getElementById('origin-characteristics').textContent = item.characteristics;
+        document.getElementById('origin-connection').textContent = item.connection;
+
+        if (originInspector) {
+          originInspector.style.animation = 'none';
+          void originInspector.offsetWidth;
+          originInspector.style.animation = '';
+        }
+      }
+
+      originTriggers.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectOrigin(btn.getAttribute('data-origin'));
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         6. NCERT ACADEMIC COMMAND CENTER (CLASS IX & X CHAPTER ENGINE)
+         ---------------------------------------------------------------------- */
+      const ncertCurriculum = {
+        '9': {
+          mathematics: [
+            { code: 'CH 01', title: 'Number Systems', summary: 'Rational and irrational numbers, real numbers and their decimal expansions, representing real numbers on the number line, operations on real numbers, and laws of exponents.' },
+            { code: 'CH 02', title: 'Polynomials', summary: 'Polynomials in one variable, zeroes of a polynomial, Remainder Theorem, factorisation of polynomials, and algebraic identities.' },
+            { code: 'CH 03', title: 'Coordinate Geometry', summary: 'Cartesian system, plotting a point in the plane if its coordinates are given, quadrants and axes conventions.' },
+            { code: 'CH 04', title: 'Linear Equations in Two Variables', summary: 'Standard form ax + by + c = 0, infinite solutions of a linear equation in two variables, and graphical representation.' },
+            { code: 'CH 05', title: "Introduction to Euclid's Geometry", summary: "Euclid's definitions, axioms, and five postulates forming the deductive foundation of plane geometry." },
+            { code: 'CH 06', title: 'Lines and Angles', summary: 'Intersecting and non-intersecting lines, pairs of angles, parallel lines and a transversal, and angle sum property of a triangle.' },
+            { code: 'CH 07', title: 'Triangles', summary: 'Congruence of triangles (SAS, ASA, AAS, SSS, RHS), properties of isosceles triangles, and inequalities in a triangle.' },
+            { code: 'CH 08', title: 'Quadrilaterals', summary: 'Properties of a parallelogram, conditions for a quadrilateral to be a parallelogram, and the Mid-point Theorem.' },
+            { code: 'CH 09', title: 'Circles', summary: 'Angle subtended by a chord at a point, perpendicular from the centre to a chord, equal chords, and cyclic quadrilaterals.' },
+            { code: 'CH 10', title: "Heron's Formula", summary: 'Area of a triangle using semi-perimeter s = (a+b+c)/2 and √[s(s-a)(s-b)(s-c)].' },
+            { code: 'CH 11', title: 'Surface Areas and Volumes', summary: 'Surface areas and volumes of right circular cones, spheres, and hemispheres.' },
+            { code: 'CH 12', title: 'Statistics', summary: 'Graphical representation of data: bar graphs, histograms of uniform and varying widths, and frequency polygons.' }
+          ],
+          science: [
+            { code: 'CH 01', title: 'Matter in Our Surroundings', summary: 'Physical nature of matter, characteristics of particles, states of matter (solid, liquid, gas), change of state, and evaporation.' },
+            { code: 'CH 02', title: 'Is Matter Around Us Pure?', summary: 'Mixtures, solutions, suspensions, colloids, separating components of mixtures, physical vs chemical changes, elements and compounds.' },
+            { code: 'CH 03', title: 'Atoms and Molecules', summary: 'Laws of chemical combination (conservation of mass & constant proportions), Dalton’s atomic theory, atomic & molecular mass, and mole concept.' },
+            { code: 'CH 04', title: 'Structure of the Atom', summary: 'Charged particles in matter, Thomson, Rutherford, and Bohr models of the atom, valency, atomic number, mass number, isotopes, and isobars.' },
+            { code: 'CH 05', title: 'The Fundamental Unit of Life', summary: 'Structural organization of a cell: plasma membrane, cell wall, nucleus, cytoplasm, endoplasmic reticulum, Golgi apparatus, mitochondria, and plastids.' },
+            { code: 'CH 06', title: 'Tissues', summary: 'Plant tissues (meristematic and permanent) and animal tissues (epithelial, connective, muscular, and nervous).' },
+            { code: 'CH 07', title: 'Motion', summary: 'Distance vs displacement, uniform and non-uniform motion, speed, velocity, acceleration, graphical representation, and equations of motion.' },
+            { code: 'CH 08', title: 'Force and Laws of Motion', summary: 'Balanced and unbalanced forces, Newton’s First, Second, and Third Laws of Motion, inertia, mass, and conservation of momentum.' },
+            { code: 'CH 09', title: 'Gravitation', summary: 'Universal law of gravitation, free fall, acceleration due to gravity (g), mass vs weight, thrust, pressure, buoyancy, and Archimedes’ principle.' },
+            { code: 'CH 10', title: 'Work and Energy', summary: 'Scientific conception of work, kinetic and potential energy, law of conservation of energy, and rate of doing work (power).' },
+            { code: 'CH 11', title: 'Sound', summary: 'Production and propagation of longitudinal sound waves, characteristics (wavelength, frequency, amplitude), reflection, echo, and ultrasound.' },
+            { code: 'CH 12', title: 'Improvement in Food Resources', summary: 'Crop variety improvement, crop production & protection management, animal husbandry, poultry, fisheries, and bee-keeping.' }
+          ],
+          'social-science': [
+            { code: 'HIS 01', title: 'The French Revolution', summary: 'French society during the late 18th century, outbreak of the revolution, abolition of monarchy, Reign of Terror, and legacy of democratic rights.' },
+            { code: 'HIS 02', title: 'Socialism in Europe & the Russian Revolution', summary: 'Age of social change, the Russian Empire in 1914, the February and October Revolutions of 1917, and global impact.' },
+            { code: 'HIS 03', title: 'Nazism and the Rise of Hitler', summary: 'Birth of the Weimar Republic, Hitler’s rise to power, Nazi worldview, youth in Nazi Germany, and crimes against humanity.' },
+            { code: 'GEO 01', title: 'India – Size and Location', summary: 'Geographical location, latitudinal & longitudinal extent, Indian Standard Time (82°30′E), and India’s neighbours.' },
+            { code: 'GEO 02', title: 'Physical Features of India', summary: 'The Himalayan Mountains, Northern Plains, Peninsular Plateau, Indian Desert, Coastal Plains, and Islands.' },
+            { code: 'GEO 03', title: 'Drainage', summary: 'Himalayan rivers (Indus, Ganga, Brahmaputra), Peninsular rivers, lakes, and role of rivers in the economy.' },
+            { code: 'GEO 04', title: 'Climate', summary: 'Climatic controls, factors affecting India’s climate, the Indian monsoon mechanism, advancing and retreating monsoons.' },
+            { code: 'GEO 05', title: 'Natural Vegetation and Wildlife', summary: 'Tropical evergreen, deciduous, thorn, montane, and mangrove forests—biodiversity conservation in regions like the Dooars.' },
+            { code: 'POL 01', title: 'What is Democracy? Why Democracy?', summary: 'Core features of democracy, arguments for and against democracy, and broader meanings of democratic governance.' },
+            { code: 'POL 02', title: 'Constitutional Design', summary: 'Democratic constitution in South Africa, making of the Indian Constitution, and guiding values of the Preamble.' },
+            { code: 'ECO 01', title: 'The Story of Village Palampur', summary: 'Organization of production (land, labour, physical capital, human capital) and farming vs non-farm activities.' },
+            { code: 'ECO 02', title: 'People as Resource', summary: 'Human capital formation through education and health, economic activities, quality of population, and unemployment.' }
+          ],
+          english: [
+            { code: 'BH 01', title: 'The Fun They Had (Beehive)', summary: 'Isaac Asimov’s futuristic vision of mechanical teachers vs traditional human schools and shared classroom joy.' },
+            { code: 'BH 02', title: 'The Sound of Music', summary: 'Inspiring journeys of Evelyn Glennie (multi-percussionist) and Ustad Bismillah Khan (Shehnai maestro).' },
+            { code: 'BH 04', title: 'A Truly Beautiful Mind', summary: 'Biographical portrait of Albert Einstein—his scientific curiosity, humanitarian ideals, and world peace advocacy.' },
+            { code: 'BH 06', title: 'My Childhood', summary: 'Excerpt from Dr. A.P.J. Abdul Kalam’s autobiography reflecting harmony, mentorship, and values in Rameswaram.' },
+            { code: 'BH 08', title: 'Reach for the Top', summary: 'Determination and resilience of Santosh Yadav (mountaineer) and Maria Sharapova.' },
+            { code: 'MO 01', title: 'The Lost Child (Moments)', summary: 'Mulk Raj Anand’s poignant story showing how parental love outweighs every material attraction.' },
+            { code: 'MO 05', title: 'The Happy Prince', summary: 'Oscar Wilde’s allegory of compassion, selflessness, and sacrifice between a statue and a swallow.' },
+            { code: 'MO 07', title: 'The Last Leaf', summary: 'O. Henry’s story of hope, friendship, and Behrman’s silent masterpiece.' }
+          ],
+          bengali: [
+            { code: 'BEN 01', title: 'Chuti (ছোটি) — Rabindranath Tagore', summary: 'Emotional portrayal of adolescent Phatik Chakravarti, longing for home, and the psychology of growing up.' },
+            { code: 'BEN 02', title: 'Chithi (চিঠি) — Swami Vivekananda', summary: 'Inspiring letter to Sister Nivedita highlighting dedication, resilience, and service to India.' },
+            { code: 'BEN 03', title: 'Nobonobo Srishti — Syed Mujtaba Ali', summary: 'Witty and erudite essay exploring linguistic evolution and cultural synthesis in Bengali.' },
+            { code: 'BEN 04', title: 'Abar Asibo Phire — Jibanananda Das', summary: 'Lyrical celebration of Bengal’s rivers, fields, birds, and eternal bond with the homeland.' },
+            { code: 'BEN 05', title: 'Byomjatrir Diary — Satyajit Ray', summary: 'Professor Shonku’s thrilling science-fiction expedition blending imagination with scientific curiosity.' },
+            { code: 'BEN 06', title: 'Vyakaran & Rachana (ব্যাকরণ ও রচনা)', summary: 'Sandhi, Samas, Karok-Bivokti, comprehension, and structured essay composition.' }
+          ],
+          it: [
+            { code: 'IT 01', title: 'Communication & Self-Management Skills', summary: 'Verbal/non-verbal communication cycles, active listening, stress management, and self-motivation.' },
+            { code: 'IT 02', title: 'Basic ICT Skills', summary: 'Computer hardware & software architecture, operating systems, file management, and internet safety.' },
+            { code: 'IT 03', title: 'Digital Documentation (Writer)', summary: 'Document formatting, styles, tables, mail merge, and structured academic report layout.' },
+            { code: 'IT 04', title: 'Electronic Spreadsheet (Calc)', summary: 'Formulas, functions, cell referencing, data sorting/filtering, and analytical charts.' },
+            { code: 'IT 05', title: 'Digital Presentation & Web Basics', summary: 'Slide design principles, multimedia integration, and foundational HTML/web structure.' }
+          ]
+        },
+        '10': {
+          mathematics: [
+            { code: 'CH 01', title: 'Real Numbers', summary: 'Fundamental Theorem of Arithmetic, prime factorisation, HCF & LCM applications, and revisiting irrational numbers (√2, √3, √5).' },
+            { code: 'CH 02', title: 'Polynomials', summary: 'Geometrical meaning of the zeroes of a polynomial and relationship between zeroes and coefficients of quadratic polynomials.' },
+            { code: 'CH 03', title: 'Pair of Linear Equations in Two Variables', summary: 'Graphical method of solution, consistency conditions, and algebraic methods (substitution and elimination).' },
+            { code: 'CH 04', title: 'Quadratic Equations', summary: 'Standard form ax² + bx + c = 0, solution by factorisation, quadratic formula, and nature of roots via discriminant (D = b² - 4ac).' },
+            { code: 'CH 05', title: 'Arithmetic Progressions', summary: 'nth term of an AP (aₙ = a + (n-1)d) and sum of first n terms (Sₙ) with real-world applications.' },
+            { code: 'CH 06', title: 'Triangles', summary: 'Similar figures, Basic Proportionality Theorem (Thales Theorem), and criteria for similarity of triangles (AAA, SAS, SSS).' },
+            { code: 'CH 07', title: 'Coordinate Geometry', summary: 'Distance formula between two points and Section formula for internal division of a line segment.' },
+            { code: 'CH 08', title: 'Introduction to Trigonometry', summary: 'Trigonometric ratios of acute angles, values at 0°, 30°, 45°, 60°, 90°, and fundamental trigonometric identities.' },
+            { code: 'CH 09', title: 'Some Applications of Trigonometry', summary: 'Heights and distances using line of sight, angle of elevation, and angle of depression.' },
+            { code: 'CH 10', title: 'Circles', summary: 'Tangent to a circle, perpendicularity to radius at point of contact, and equal lengths of tangents from an external point.' },
+            { code: 'CH 11', title: 'Areas Related to Circles', summary: 'Areas of sector and segment of a circle and length of an arc.' },
+            { code: 'CH 12', title: 'Surface Areas and Volumes', summary: 'Surface area and volume of combinations of solids (cones, cylinders, spheres, hemispheres).' },
+            { code: 'CH 13', title: 'Statistics', summary: 'Mean, median, and mode of grouped data using direct, assumed-mean, and cumulative frequency methods.' },
+            { code: 'CH 14', title: 'Probability', summary: 'Theoretical (classical) probability P(E), elementary events, complementary events, and sample spaces.' }
+          ],
+          science: [
+            { code: 'CH 01', title: 'Chemical Reactions and Equations', summary: 'Balancing chemical equations, types of reactions (combination, decomposition, displacement, double displacement, redox), corrosion, and rancidity.' },
+            { code: 'CH 02', title: 'Acids, Bases and Salts', summary: 'Chemical properties of acids and bases, pH scale in everyday life, and preparation/uses of NaOH, bleaching powder, baking soda, washing soda, and POP.' },
+            { code: 'CH 03', title: 'Metals and Non-metals', summary: 'Physical & chemical properties, reactivity series, ionic bond formation, metallurgy (extraction & refining), and corrosion prevention.' },
+            { code: 'CH 04', title: 'Carbon and its Compounds', summary: 'Covalent bonding, versatile nature of carbon, homologous series, IUPAC nomenclature, ethanol, ethanoic acid, soaps, and detergents.' },
+            { code: 'CH 05', title: 'Life Processes', summary: 'Autotrophic & heterotrophic nutrition, aerobic & anaerobic respiration, human circulatory & plant transport systems, and excretion.' },
+            { code: 'CH 06', title: 'Control and Coordination', summary: 'Human nervous system, reflex actions, human brain structure, plant tropisms, phytohormones, and endocrine glands.' },
+            { code: 'CH 07', title: 'How do Organisms Reproduce?', summary: 'Asexual reproduction modes, sexual reproduction in flowering plants, human reproductive systems, and reproductive health.' },
+            { code: 'CH 08', title: 'Heredity', summary: 'Accumulation of variation during reproduction, Mendel’s laws of inheritance (monohybrid & dihybrid crosses), and sex determination.' },
+            { code: 'CH 09', title: 'Light – Reflection and Refraction', summary: 'Spherical mirrors and lenses, ray diagrams, mirror and lens formulas, magnification, refractive index, and power of a lens.' },
+            { code: 'CH 10', title: 'The Human Eye and the Colourful World', summary: 'Structure of human eye, defects of vision (myopia, hypermetropia, presbyopia), refraction through a prism, dispersion, and atmospheric scattering.' },
+            { code: 'CH 11', title: 'Electricity', summary: 'Electric current, potential difference, Ohm’s law, resistance & resistivity, series & parallel circuits, Joule’s law of heating, and electric power.' },
+            { code: 'CH 12', title: 'Magnetic Effects of Electric Current', summary: 'Magnetic field lines, right-hand thumb rule, solenoid, Fleming’s left-hand rule, domestic electric circuits, and safety fuses.' },
+            { code: 'CH 13', title: 'Our Environment', summary: 'Ecosystem components, food chains and food webs, 10% energy flow law, biological magnification, and ozone layer protection.' }
+          ],
+          'social-science': [
+            { code: 'HIS 01', title: 'The Rise of Nationalism in Europe', summary: 'French Revolution and the idea of the nation, unification of Germany and Italy, and visualising the nation.' },
+            { code: 'HIS 02', title: 'Nationalism in India', summary: 'First World War impact, Satyagraha, Non-Cooperation Movement, Civil Disobedience Movement, and sense of collective belonging.' },
+            { code: 'HIS 03', title: 'Print Culture and the Modern World', summary: 'Origin of print in East Asia, Gutenberg press in Europe, print revolution, and print culture in 19th-century India.' },
+            { code: 'GEO 01', title: 'Resources and Development', summary: 'Resource planning, land use patterns in India, soil classification (alluvial, black, red, laterite), and soil conservation.' },
+            { code: 'GEO 02', title: 'Forest and Wildlife Resources', summary: 'Biodiversity conservation in India, Project Tiger, reserved & protected forests, and community conservation movements.' },
+            { code: 'GEO 03', title: 'Water Resources & Agriculture', summary: 'Multi-purpose river projects, rainwater harvesting, major cropping seasons (Rabi, Kharif, Zaid), and food security crops.' },
+            { code: 'GEO 04', title: 'Minerals, Energy & Manufacturing Industries', summary: 'Ferrous/non-ferrous minerals, conventional & non-conventional energy, and industrial distribution.' },
+            { code: 'POL 01', title: 'Power-sharing & Federalism', summary: 'Majoritarianism vs accommodation, horizontal & vertical power sharing, and decentralisation in India.' },
+            { code: 'POL 02', title: 'Political Parties & Outcomes of Democracy', summary: 'Functions of political parties, national & state parties, accountability, and democratic outcomes.' },
+            { code: 'ECO 01', title: 'Development & Sectors of the Indian Economy', summary: 'Per capita income, HDI indicators, primary/secondary/tertiary sectors, and organized vs unorganized employment.' },
+            { code: 'ECO 02', title: 'Money and Credit & Globalisation', summary: 'Modern forms of money, formal vs informal credit, Self-Help Groups (SHGs), and global trade integration.' }
+          ],
+          english: [
+            { code: 'FF 01', title: 'A Letter to God (First Flight)', summary: 'G.L. Fuentes’ story exploring Lencho’s unshakeable faith and the quiet generosity of post office employees.' },
+            { code: 'FF 02', title: 'Nelson Mandela: Long Walk to Freedom', summary: 'Reflections on courage, equality, twin obligations, and the triumph over apartheid.' },
+            { code: 'FF 04', title: 'From the Diary of Anne Frank', summary: 'Anne’s candid reflections on solitude, adolescence, and hope during wartime.' },
+            { code: 'FF 07', title: 'Glimpses of India (Tea from Assam)', summary: 'Vibrant journey across Goa, Coorg, and the lush tea gardens of Assam—resonating closely with the Dooars tea belt.' },
+            { code: 'FF 10', title: 'The Sermon at Benares', summary: 'Gautama Buddha’s teaching on impermanence, grief, and inner peace.' },
+            { code: 'FP 01', title: 'A Triumph of Surgery (Footprints)', summary: 'James Herriot’s warm veterinary tale on discipline, care, and common sense.' },
+            { code: 'FP 02', title: "The Thief's Story", summary: 'Ruskin Bond’s narrative on how trust and education transform human character.' },
+            { code: 'FP 06', title: 'The Making of a Scientist', summary: 'Richard Ebright’s journey from collecting butterflies to groundbreaking cellular research.' }
+          ],
+          bengali: [
+            { code: 'BEN 01', title: 'Gyan-Chakshu (জ্ঞানচক্ষু) — Ashapurna Devi', summary: 'Tapan’s realization of authentic creative voice and the true meaning of authorship.' },
+            { code: 'BEN 02', title: 'Bahurupi (বহুরূপী) — Subodh Ghosh', summary: 'Haridas’s artistic integrity and dedication to folk performance above material temptation.' },
+            { code: 'BEN 03', title: 'Pather Dabi (পথের দাবী) — Sarat Chandra Chattopadhyay', summary: 'Patriotic fervor and dramatic confrontation highlighting courage during the freedom struggle.' },
+            { code: 'BEN 04', title: 'Africa (আফ্রিকা) — Rabindranath Tagore', summary: 'Powerful humanist poem condemning colonial exploitation and calling for global dignity.' },
+            { code: 'BEN 05', title: 'Vyakaran & Pratibedan (ব্যাকরণ ও প্রতিবেদন)', summary: 'Karok, Samas, Bakya Paribartan, and formal report/essay composition.' }
+          ],
+          it: [
+            { code: 'IT 01', title: 'Digital Documentation (Advanced)', summary: 'Creating & customizing Styles, working with images, templates, Table of Contents, and Mail Merge.' },
+            { code: 'IT 02', title: 'Electronic Spreadsheet (Advanced)', summary: 'Consolidating data, Subtotals, What-If Scenarios, Goal Seek, Solver, and Macros.' },
+            { code: 'IT 03', title: 'Database Management System (RDBMS)', summary: 'Relational tables, Primary & Foreign keys, forms, reports, and Structured Query Language (SQL).' },
+            { code: 'IT 04', title: 'Web Applications and Security', summary: 'Accessibility options, networking fundamentals, instant messaging, blog publishing, and online cyber security.' }
+          ]
+        }
+      };
+
+      const defaultSubjects = {
+        mathematics: {
+          name: 'Mathematics',
+          intro: '[Editable Overview] Exploring quantitative reasoning, algebraic structures, geometry, trigonometry, and logical proof aligned with NCERT.',
+          concepts: '[Editable Pillars] Number Theory, Polynomials, Euclidean & Coordinate Geometry, Trigonometry, Mensuration, Statistics & Probability.',
+          notes: '[Editable Notes] Focus on step-by-step theorem derivation and daily NCERT exemplar problem sets.',
+          goals: '[Editable Goal] Strengthen speed, conceptual intuition, and zero-error calculation habits.'
+        },
+        science: {
+          name: 'Science',
+          intro: '[Editable Overview] Investigating physical laws, chemical interactions, and biological systems through NCERT concepts and lab experiments.',
+          concepts: '[Editable Pillars] Chemical Reactions, Atomic Structure, Cellular & Life Processes, Mechanics, Optics, and Electromagnetism.',
+          notes: '[Editable Notes] Connect textbook laws with natural ecosystems observed across the Dooars foothills.',
+          goals: '[Editable Goal] Master NCERT diagrams, balanced equations, and numerical problem solving.'
+        },
+        'social-science': {
+          name: 'Social Science',
+          intro: '[Editable Overview] Understanding modern world & Indian history, physical geography, democratic politics, and economics.',
+          concepts: '[Editable Pillars] Constitutional Values, Resource Sustainability, Historical Movements, and Economic Literacy.',
+          notes: '[Editable Notes] Synthesize timelines and India map-work across Geography and History chapters.',
+          goals: '[Editable Goal] Build structured analytical writing and strong geographical awareness.'
+        },
+        english: {
+          name: 'English',
+          intro: '[Editable Overview] Developing clear written communication, critical reading comprehension, and expressive fluency.',
+          concepts: '[Editable Pillars] Prose & Poetry Interpretation, Analytical Paragraphs, Formal Letters, and Integrated Grammar.',
+          notes: '[Editable Notes] Extract central themes, character traits, and literary devices from every NCERT chapter.',
+          goals: '[Editable Goal] Communicate technical and creative ideas with clarity and precision.'
+        },
+        bengali: {
+          name: 'Bengali',
+          intro: '[Editable Overview] Engaging with the rich literary heritage, grammar, and expressive depth of the Bengali language.',
+          concepts: '[Editable Pillars] Sahitya (Prose & Poetry), Vyakaran (Sandhi, Samas, Karok), and Rachana.',
+          notes: '[Editable Notes] Appreciating classic Bengali authors alongside cultural roots in West Bengal.',
+          goals: '[Editable Goal] Maintain strong literary and formal composition fluency in mother tongue.'
+        },
+        it: {
+          name: 'Information Technology',
+          intro: '[Editable Overview] Exploring computing fundamentals, RDBMS/SQL, spreadsheets, web technologies, and cyber safety (CBSE Code 402).',
+          concepts: '[Editable Pillars] Employability Skills, Advanced Documentation, Spreadsheets, Relational Databases, and Web Security.',
+          notes: '[Editable Notes] Applying classroom IT concepts directly to building futuristic web interfaces like Dooars Identity OS.',
+          goals: '[Editable Goal] Master practical software engineering, data logic, and modern web development.'
+        }
+      };
+
+      let currentClass = safeStorage.get('souvik_os_ncert_class', '9');
+      let activeSubjectKey = 'mathematics';
+      let activeChapterIdx = 0;
+      let chapterSearchQuery = '';
+
+      let subjectStore = safeStorage.get('souvik_os_subjects_v2', JSON.parse(JSON.stringify(defaultSubjects)));
+      let chapterNotesStore = safeStorage.get('souvik_os_chapter_notes_v2', {});
+
+      // Module Tabs Switching
+      const acadTabBtns = document.querySelectorAll('[data-acad-tab]');
+      const acadPanels = document.querySelectorAll('.acad-module-panel');
+
+      acadTabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-acad-tab');
+          acadTabBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          acadPanels.forEach((panel) => {
+            panel.classList.toggle('active', panel.id === `acad-panel-${target}`);
+          });
+        });
+      });
+
+      // Class IX / Class X Toggle
+      const classToggleBtns = document.querySelectorAll('[data-ncert-class]');
+      function setNcertClass(cls) {
+        currentClass = cls === '10' ? '10' : '9';
+        activeChapterIdx = 0;
+        safeStorage.set('souvik_os_ncert_class', currentClass);
+
+        classToggleBtns.forEach((btn) => {
+          const match = btn.getAttribute('data-ncert-class') === currentClass;
+          btn.classList.toggle('active', match);
+          btn.setAttribute('aria-pressed', String(match));
+        });
+
+        renderSubject(activeSubjectKey);
+        showToast(`Switched to NCERT Class ${currentClass === '9' ? 'IX' : 'X'} Curriculum`);
+      }
+
+      classToggleBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setNcertClass(btn.getAttribute('data-ncert-class'));
+        });
+      });
+
+      // Sync initial class button state
+      classToggleBtns.forEach((btn) => {
+        const match = btn.getAttribute('data-ncert-class') === currentClass;
+        btn.classList.toggle('active', match);
+        btn.setAttribute('aria-pressed', String(match));
+      });
+
+      // Chapter Note Key Helper
+      function getChapterKey(cls, subj, idx) {
+        return `c${cls}_${subj}_${idx}`;
+      }
+
+      function getChapterRecord(cls, subj, idx) {
+        const k = getChapterKey(cls, subj, idx);
+        return chapterNotesStore[k] || { status: 'Revising', note: '' };
+      }
+
+      function saveChapterRecord(cls, subj, idx, patch) {
+        const k = getChapterKey(cls, subj, idx);
+        chapterNotesStore[k] = { ...getChapterRecord(cls, subj, idx), ...patch };
+        safeStorage.set('souvik_os_chapter_notes_v2', chapterNotesStore);
+      }
+
+      const subjectBtns = document.querySelectorAll('[data-subject]');
+      const subjTitleEl = document.getElementById('subject-active-title');
+      const subjClassBadge = document.getElementById('subject-class-badge');
+      const subjTextareas = document.querySelectorAll('[data-subj-field]');
+      const chaptersGridEl = document.getElementById('ncert-chapters-grid');
+      const chapterCountLabel = document.getElementById('chapter-count-label');
+      const chapterSearchInput = document.getElementById('ncert-chapter-search');
+
+      const activeChCodeEl = document.getElementById('active-ch-code');
+      const activeChTitleEl = document.getElementById('active-ch-title');
+      const activeChSummaryEl = document.getElementById('active-ch-summary');
+      const activeChNoteInput = document.getElementById('active-ch-note-input');
+      const statusPillBtns = document.querySelectorAll('[data-status]');
+
+      function renderActiveChapterDetail() {
+        const chapters = ncertCurriculum[currentClass][activeSubjectKey] || [];
+        if (!chapters.length) return;
+        if (activeChapterIdx >= chapters.length) activeChapterIdx = 0;
+
+        const ch = chapters[activeChapterIdx];
+        const rec = getChapterRecord(currentClass, activeSubjectKey, activeChapterIdx);
+
+        if (activeChCodeEl) {
+          activeChCodeEl.textContent = `${ch.code} // NCERT CLASS ${currentClass === '9' ? 'IX' : 'X'}`;
+        }
+        if (activeChTitleEl) activeChTitleEl.textContent = ch.title;
+        if (activeChSummaryEl) activeChSummaryEl.textContent = ch.summary;
+        if (activeChNoteInput) activeChNoteInput.value = rec.note || '';
+
+        statusPillBtns.forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-status') === rec.status);
+        });
+      }
+
+      function renderChaptersGrid() {
+        if (!chaptersGridEl) return;
+        const chapters = ncertCurriculum[currentClass][activeSubjectKey] || [];
+        const q = chapterSearchQuery.trim().toLowerCase();
+
+        const filtered = chapters
+          .map((ch, idx) => ({ ...ch, originalIndex: idx }))
+          .filter((ch) => !q || ch.title.toLowerCase().includes(q) || ch.code.toLowerCase().includes(q));
+
+        if (chapterCountLabel) {
+          chapterCountLabel.textContent = `NCERT CLASS ${currentClass === '9' ? 'IX' : 'X'} SYLLABUS (${filtered.length} OF ${chapters.length} CHAPTERS)`;
+        }
+
+        chaptersGridEl.innerHTML = '';
+
+        if (!filtered.length) {
+          chaptersGridEl.innerHTML = `<div class="mono" style="font-size:0.75rem; color:var(--text-dim); padding:8px;">No matching NCERT chapters found for "${chapterSearchQuery}".</div>`;
+          return;
+        }
+
+        filtered.forEach((ch) => {
+          const rec = getChapterRecord(currentClass, activeSubjectKey, ch.originalIndex);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `chapter-pill-btn ${ch.originalIndex === activeChapterIdx ? 'active' : ''}`;
+          btn.innerHTML = `
+            <span class="chapter-pill-top">
+              <span>${ch.code}</span>
+              <span>${rec.status}</span>
+            </span>
+            <span class="chapter-pill-name">${ch.title}</span>
+          `;
+          btn.addEventListener('click', () => {
+            activeChapterIdx = ch.originalIndex;
+            renderChaptersGrid();
+            renderActiveChapterDetail();
+          });
+          chaptersGridEl.appendChild(btn);
+        });
+      }
+
+      function renderSubject(key) {
+        activeSubjectKey = key;
+        const data = subjectStore[key] || defaultSubjects[key];
+        if (!data) return;
+
+        subjectBtns.forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-subject') === key);
+        });
+
+        if (subjClassBadge) {
+          subjClassBadge.textContent = `NCERT CLASS ${currentClass === '9' ? 'IX' : 'X'} // CHAPTER WORKSPACE`;
+        }
+        if (subjTitleEl) subjTitleEl.textContent = data.name;
+
+        subjTextareas.forEach((ta) => {
+          const field = ta.getAttribute('data-subj-field');
+          ta.value = data[field] || '';
+        });
+
+        renderChaptersGrid();
+        renderActiveChapterDetail();
+      }
+
+      subjectBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeChapterIdx = 0;
+          chapterSearchQuery = '';
+          if (chapterSearchInput) chapterSearchInput.value = '';
+          renderSubject(btn.getAttribute('data-subject'));
+        });
+      });
+
+      if (chapterSearchInput) {
+        chapterSearchInput.addEventListener('input', (e) => {
+          chapterSearchQuery = e.target.value;
+          renderChaptersGrid();
+        });
+      }
+
+      if (activeChNoteInput) {
+        activeChNoteInput.addEventListener('input', (e) => {
+          saveChapterRecord(currentClass, activeSubjectKey, activeChapterIdx, {
+            note: e.target.value
+          });
+        });
+      }
+
+      statusPillBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const status = btn.getAttribute('data-status');
+          saveChapterRecord(currentClass, activeSubjectKey, activeChapterIdx, { status });
+          renderActiveChapterDetail();
+          renderChaptersGrid();
+          showToast(`Chapter marked as: ${status}`);
+        });
+      });
+
+      subjTextareas.forEach((ta) => {
+        ta.addEventListener('input', () => {
+          const field = ta.getAttribute('data-subj-field');
+          if (!subjectStore[activeSubjectKey]) {
+            subjectStore[activeSubjectKey] = { ...defaultSubjects[activeSubjectKey] };
+          }
+          subjectStore[activeSubjectKey][field] = ta.value;
+          safeStorage.set('souvik_os_subjects_v2', subjectStore);
+        });
+      });
+
+      renderSubject('mathematics');
+
+      // Module C: Study Progress Sliders
+      const defaultProgress = [
+        { id: 'math', label: 'Mathematics (NCERT) — Chapter Study', val: 68 },
+        { id: 'sci', label: 'Science (NCERT) — Physics, Chem & Bio', val: 72 },
+        { id: 'soc', label: 'Social Science (NCERT) — History, Geo & Civics', val: 64 },
+        { id: 'eng', label: 'English (NCERT) — Literature & Grammar', val: 76 },
+        { id: 'ben', label: 'Bengali (Sahitya) — Prose & Poetry', val: 74 },
+        { id: 'it', label: 'Information Technology (402) — Digital & SQL', val: 82 }
+      ];
+
+      let progressState = safeStorage.get('souvik_os_progress_v2', [...defaultProgress]);
+      const slidersContainer = document.getElementById('progress-sliders-container');
+
+      function renderProgressSliders() {
+        if (!slidersContainer) return;
+        slidersContainer.innerHTML = '';
+
+        progressState.forEach((item, idx) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'progress-item';
+          wrap.innerHTML = `
+            <div class="progress-item-header">
+              <span style="color: var(--text-primary); font-weight: 500;">${item.label}</span>
+              <span class="mono" style="color: var(--accent); font-size: 0.74rem;" id="prog-val-${item.id}">${item.val}%</span>
+            </div>
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" id="prog-fill-${item.id}" style="width: ${item.val}%;"></div>
+            </div>
+            <input type="range" class="progress-range" min="0" max="100" value="${item.val}" aria-label="${item.label}" data-prog-idx="${idx}" />
+          `;
+          slidersContainer.appendChild(wrap);
+        });
+
+        slidersContainer.querySelectorAll('.progress-range').forEach((slider) => {
+          slider.addEventListener('input', (e) => {
+            const index = Number(e.target.getAttribute('data-prog-idx'));
+            const newVal = Number(e.target.value);
+            progressState[index].val = newVal;
+
+            const id = progressState[index].id;
+            const valLabel = document.getElementById(`prog-val-${id}`);
+            const fillBar = document.getElementById(`prog-fill-${id}`);
+            if (valLabel) valLabel.textContent = `${newVal}%`;
+            if (fillBar) fillBar.style.width = `${newVal}%`;
+
+            safeStorage.set('souvik_os_progress_v2', progressState);
+          });
+        });
+      }
+
+      renderProgressSliders();
+
+      // Deep-Focus Study Timer (25:00 Pomodoro)
+      let pomoSeconds = 25 * 60;
+      let pomoInterval = null;
+      const pomoDisplay = document.getElementById('pomodoro-display');
+      const pomoStartBtn = document.getElementById('pomo-start');
+      const pomoPauseBtn = document.getElementById('pomo-pause');
+      const pomoResetBtn = document.getElementById('pomo-reset');
+
+      function updatePomoUI() {
+        if (!pomoDisplay) return;
+        const m = String(Math.floor(pomoSeconds / 60)).padStart(2, '0');
+        const s = String(pomoSeconds % 60).padStart(2, '0');
+        pomoDisplay.textContent = `${m}:${s}`;
+      }
+
+      if (pomoStartBtn) {
+        pomoStartBtn.addEventListener('click', () => {
+          if (pomoInterval) return;
+          showToast('Deep Focus Study Session Started');
+          pomoInterval = setInterval(() => {
+            if (pomoSeconds > 0) {
+              pomoSeconds--;
+              updatePomoUI();
+            } else {
+              clearInterval(pomoInterval);
+              pomoInterval = null;
+              showToast('Focus Session Complete! Take a 5-minute break.');
+            }
+          }, 1000);
+        });
+      }
+
+      if (pomoPauseBtn) {
+        pomoPauseBtn.addEventListener('click', () => {
+          clearInterval(pomoInterval);
+          pomoInterval = null;
+          showToast('Focus Timer Paused');
+        });
+      }
+
+      if (pomoResetBtn) {
+        pomoResetBtn.addEventListener('click', () => {
+          clearInterval(pomoInterval);
+          pomoInterval = null;
+          pomoSeconds = 25 * 60;
+          updatePomoUI();
+        });
+      }
+
+      // Persist all contenteditable elements
+      const editableEls = document.querySelectorAll('[contenteditable="true"][data-storage-key]');
+      const defaultEditableText = {};
+
+      editableEls.forEach((el) => {
+        const key = el.getAttribute('data-storage-key');
+        defaultEditableText[key] = el.textContent.trim();
+
+        const savedVal = safeStorage.get(`souvik_os_edit_v2_${key}`);
+        if (savedVal !== null) {
+          el.textContent = savedVal;
+        }
+
+        el.addEventListener('input', () => {
+          safeStorage.set(`souvik_os_edit_v2_${key}`, el.textContent);
+        });
+      });
+
+      // Export Study Notes JSON
+      const exportNotesBtn = document.getElementById('export-notes-btn');
+      if (exportNotesBtn) {
+        exportNotesBtn.addEventListener('click', () => {
+          const payload = {
+            owner: 'Souvik Sarkar',
+            institution: 'PM SHRI Jawahar Navodaya Vidyalaya, Barobisha, Alipurduar',
+            exportedAt: new Date().toISOString(),
+            ncertClass: currentClass,
+            chapterNotes: chapterNotesStore,
+            subjectsOverview: subjectStore,
+            studyProgress: progressState
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `Souvik_Sarkar_NCERT_Notes_Class_${currentClass}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('NCERT Notes Vault exported as JSON');
+        });
+      }
+
+      // Reset Placeholders
+      const resetAcadBtn = document.getElementById('reset-academic-data');
+      if (resetAcadBtn) {
+        resetAcadBtn.addEventListener('click', () => {
+          subjectStore = JSON.parse(JSON.stringify(defaultSubjects));
+          chapterNotesStore = {};
+          progressState = JSON.parse(JSON.stringify(defaultProgress));
+
+          renderSubject(activeSubjectKey);
+          renderProgressSliders();
+
+          editableEls.forEach((el) => {
+            const key = el.getAttribute('data-storage-key');
+            el.textContent = defaultEditableText[key];
+            safeStorage.remove(`souvik_os_edit_v2_${key}`);
+          });
+
+          safeStorage.remove('souvik_os_subjects_v2');
+          safeStorage.remove('souvik_os_chapter_notes_v2');
+          safeStorage.remove('souvik_os_progress_v2');
+          showToast('NCERT workspace restored to defaults');
+        });
+      }
+
+      // Module B: Expandable Resource Accordions
+      document.querySelectorAll('.resource-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const parent = trigger.closest('.resource-item');
+          const isOpen = parent.classList.toggle('open');
+          trigger.setAttribute('aria-expanded', String(isOpen));
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         7. MY REGION — INTERACTIVE MAP NODES & CARDS
+         ---------------------------------------------------------------------- */
+      const regionReadouts = {
+        birpara: 'ACTIVE NODE: BIRPARA — Tea-garden belt in Madarihat block, Alipurduar district.',
+        madarihat: 'ACTIVE NODE: MADARIHAT — Forest corridor gateway adjacent to Jaldapara in Alipurduar.',
+        alipurduar: 'ACTIVE NODE: ALIPURDUAR & BAROBISHA — District hub & PM SHRI JNV Barobisha campus.',
+        'north-bengal': 'ACTIVE NODE: NORTH BENGAL — Eastern Himalayan foothills & Dooars river plains of West Bengal.'
+      };
+
+      const regionTriggers = document.querySelectorAll('[data-region-node]');
+      const regionReadoutEl = document.getElementById('region-map-readout');
+
+      regionTriggers.forEach((el) => {
+        el.addEventListener('click', () => {
+          const key = el.getAttribute('data-region-node');
+          document.querySelectorAll('.region-place-card').forEach((card) => {
+            card.classList.toggle('active', card.getAttribute('data-region-node') === key);
+          });
+          if (regionReadoutEl && regionReadouts[key]) {
+            regionReadoutEl.textContent = regionReadouts[key];
+          }
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         8. MY INTERESTS — CATEGORY FILTERING & EXPANDABLE MODULES
+         ---------------------------------------------------------------------- */
+      const filterBtns = document.querySelectorAll('[data-filter]');
+      const interestCards = document.querySelectorAll('.interest-card');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          filterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+
+          interestCards.forEach((card) => {
+            const cat = card.getAttribute('data-category');
+            const show = filter === 'all' || cat === filter;
+            card.classList.toggle('hidden', !show);
+          });
+        });
+      });
+
+      document.querySelectorAll('.interest-expand-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.interest-card');
+          const expanded = card.classList.toggle('expanded');
+          btn.setAttribute('aria-expanded', String(expanded));
+          btn.textContent = expanded ? 'Collapse Module −' : 'Inspect Module +';
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         9. FUTURISTIC COMMAND CENTER — INTERACTIVE TERMINAL
+         ---------------------------------------------------------------------- */
+      const terminalForm = document.getElementById('terminal-form');
+      const terminalInput = document.getElementById('terminal-input');
+      const terminalOutput = document.getElementById('terminal-output');
+      const quickCmdBtns = document.querySelectorAll('[data-cmd]');
+
+      const commandHistory = [];
+      let historyIndex = -1;
+
+      const terminalCommands = {
+        help: () =>
+          `Available commands:\n` +
+          `  <strong>about</strong>      — Identity overview of Souvik Sarkar\n` +
+          `  <strong>ncert</strong>      — Active NCERT Class IX & X chapter modules\n` +
+          `  <strong>location</strong>   — Regional hierarchy (Birpara → India)\n` +
+          `  <strong>school</strong>     — Institution details (PM SHRI JNV Barobisha)\n` +
+          `  <strong>subjects</strong>   — Core NCERT & CBSE subjects\n` +
+          `  <strong>interests</strong>  — Domains of curiosity & exploration\n` +
+          `  <strong>vision</strong>     — Future aspirations & learning mindset\n` +
+          `  <strong>status</strong>     — System & browser storage diagnostics\n` +
+          `  <strong>contact</strong>    — Verified email communication channel\n` +
+          `  <strong>clear</strong>      — Clear terminal screen`,
+        about: () =>
+          `<strong>SOUVIK SARKAR</strong>\n` +
+          `Role: Student, technology enthusiast, and aspiring digital creator.\n` +
+          `System: Dooars Cyber-Botanical | Future Identity System.\n` +
+          `Ethos: Curiosity Beyond Boundaries. Creativity Without Limits.`,
+        ncert: () =>
+          `<strong>NCERT CURRICULUM ENGINE (CLASS IX & X)</strong>\n` +
+          `Active Class Mode: <strong>Class ${currentClass === '9' ? 'IX' : 'X'} (NCERT)</strong>\n` +
+          `Loaded Subjects: Mathematics, Science, Social Science, English, Bengali, Information Technology (Code 402).\n` +
+          `Tip: Use Section 03 to toggle between Class IX and Class X chapters and save live study notes.`,
+        location: () =>
+          `<strong>REGIONAL TELEMETRY</strong>\n` +
+          `Home Location: Birpara village, Madarihat block, Alipurduar district, West Bengal, India.\n` +
+          `Region: North Bengal (Eastern Himalayan Foothills / Dooars).`,
+        school: () =>
+          `<strong>INSTITUTION</strong>\n` +
+          `PM SHRI Jawahar Navodaya Vidyalaya (JNV), Barobisha, Alipurduar district, West Bengal, India.`,
+        subjects: () =>
+          `<strong>CORE NCERT SUBJECTS</strong>\n` +
+          `• Mathematics (NCERT)\n` +
+          `• Science — Physics, Chemistry & Biology (NCERT)\n` +
+          `• Social Science — History, Geography, Civics & Economics (NCERT)\n` +
+          `• English — Beehive/Moments & First Flight/Footprints (NCERT)\n` +
+          `• Bengali — Sahitya & Vyakaran\n` +
+          `• Information Technology — CBSE Code 402`,
+        interests: () =>
+          `<strong>EXPLORATION DOMAINS</strong>\n` +
+          `Technology & Web, Artificial Intelligence, Academics, Digital Creativity, Photography & Video, Innovation, and Future Vision.`,
+        vision: () =>
+          `<strong>FUTURE VISION</strong>\n` +
+          `Building knowledge step by step, blending regional identity with modern technology, and shaping meaningful digital creations through continuous learning.`,
+        status: () =>
+          `<strong>SYSTEM TELEMETRY</strong>\n` +
+          `Viewport: ${window.innerWidth}×${window.innerHeight}px | Theme: ${document.documentElement.getAttribute('data-theme').toUpperCase()}\n` +
+          `Saved NCERT Chapter Notes: ${Object.keys(chapterNotesStore).length} entries stored locally.`,
+        contact: () =>
+          `<strong>COMMUNICATION PORTAL</strong>\n` +
+          `Email: <strong>souviksarkar2904@gmail.com</strong>\n` +
+          `Status: Open for academic dialogue, technology discussions, and mentorship.`
+      };
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function appendTerminalLine(cmdText, responseHtml) {
+        if (!terminalOutput) return;
+        const entry = document.createElement('div');
+        entry.className = 'term-entry';
+
+        const cmdLine = document.createElement('div');
+        cmdLine.className = 'term-cmd-line';
+        cmdLine.innerHTML = `<span class="term-prompt-symbol">❯</span>${escapeHtml(cmdText)}`;
+
+        const respLine = document.createElement('div');
+        respLine.className = 'term-response';
+        respLine.innerHTML = responseHtml;
+
+        entry.appendChild(cmdLine);
+        entry.appendChild(respLine);
+        terminalOutput.appendChild(entry);
+        terminalOutput.scrollTop = terminalOutput.scrollHeight;
+      }
+
+      function executeCommand(rawCmd) {
+        const cleaned = rawCmd.trim();
+        if (!cleaned) return;
+
+        commandHistory.push(cleaned);
+        historyIndex = commandHistory.length;
+
+        const key = cleaned.toLowerCase();
+
+        if (key === 'clear') {
+          terminalOutput.innerHTML = '';
+          return;
+        }
+
+        if (terminalCommands[key]) {
+          appendTerminalLine(cleaned, terminalCommands[key]());
+        } else {
+          appendTerminalLine(
+            cleaned,
+            `Command not recognized: "${escapeHtml(cleaned)}". Type <strong>help</strong> to view available commands.`
+          );
+        }
+      }
+
+      if (terminalForm && terminalInput) {
+        terminalForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          executeCommand(terminalInput.value);
+          terminalInput.value = '';
+        });
+
+        terminalInput.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (historyIndex > 0) {
+              historyIndex--;
+              terminalInput.value = commandHistory[historyIndex];
+            }
+          } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (historyIndex < commandHistory.length - 1) {
+              historyIndex++;
+              terminalInput.value = commandHistory[historyIndex];
+            } else {
+              historyIndex = commandHistory.length;
+              terminalInput.value = '';
+            }
+          }
+        });
+      }
+
+      quickCmdBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cmd = btn.getAttribute('data-cmd');
+          executeCommand(cmd);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         10. CLIPBOARD COPY EMAIL (SAFE IFRAME FALLBACK)
+         ---------------------------------------------------------------------- */
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', () => {
+          const email = 'souviksarkar2904@gmail.com';
+          const tempInput = document.createElement('input');
+          tempInput.value = email;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            showToast('Email copied: souviksarkar2904@gmail.com');
+          } catch (err) {
+            showToast('Email: souviksarkar2904@gmail.com');
+          }
+          document.body.removeChild(tempInput);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         11. SCROLL REVEAL OBSERVER
+         ---------------------------------------------------------------------- */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      /* ----------------------------------------------------------------------
+         12. ATMOSPHERIC BOTANICAL-NEURAL PARTICLE CANVAS
+         ---------------------------------------------------------------------- */
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const canvas = document.getElementById('particle-canvas');
+
+      if (canvas && !prefersReducedMotion) {
+        const ctx = canvas.getContext('2d');
+        let width = (canvas.width = window.innerWidth);
+        let height = (canvas.height = window.innerHeight);
+
+        const particleCount = Math.min(44, Math.max(18, Math.floor((width * height) / 30000)));
+        const particles = Array.from({ length: particleCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.32,
+          vy: (Math.random() - 0.5) * 0.32,
+          r: Math.random() * 1.7 + 0.7
+        }));
+
+        window.addEventListener('resize', () => {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        });
+
+        function animateParticles() {
+          ctx.clearRect(0, 0, width, height);
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.x < 0) p.x = width;
+            if (p.x > width) p.x = 0;
+            if (p.y < 0) p.y = height;
+            if (p.y > height) p.y = 0;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = currentAccentHex;
+            ctx.globalAlpha = 0.45;
+            ctx.fill();
+
+            for (let j = i + 1; j < particles.length; j++) {
+              const p2 = particles[j];
+              const dx = p.x - p2.x;
+              const dy = p.y - p2.y;
+              const dist = Math.hypot(dx, dy);
+
+              if (dist < 130) {
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.strokeStyle = currentAccentHex;
+                ctx.globalAlpha = (1 - dist / 130) * 0.14;
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+              }
+            }
+          }
+
+          requestAnimationFrame(animateParticles);
+        }
+
+        animateParticles();
+      }
+
+      /* ----------------------------------------------------------------------
+         13. DESKTOP CUSTOM CURSOR RETICLE & SUBTLE CARD TILT
+         ---------------------------------------------------------------------- */
+      const reticle = document.getElementById('cursor-reticle');
+      if (reticle && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !prefersReducedMotion) {
+        window.addEventListener(
+          'mousemove',
+          (e) => {
+            reticle.style.left = `${e.clientX}px`;
+            reticle.style.top = `${e.clientY}px`;
+          },
+          { passive: true }
+        );
+
+        document.querySelectorAll('a, button, input, textarea, [contenteditable="true"]').forEach((el) => {
+          el.addEventListener('mouseenter', () => reticle.classList.add('is-hovering'));
+          el.addEventListener('mouseleave', () => reticle.classList.remove('is-hovering'));
+        });
+
+        interestCards.forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = `perspective(900px) rotateY(${x * 4.5}deg) rotateX(${-y * 4.5}deg) translateY(-2px)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
+```
